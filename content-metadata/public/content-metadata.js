@@ -210,6 +210,8 @@ addCustomPropertiesForm.addEventListener("submit", async function (event)
     const assetId = formData.addCustomPropertiesAssetId;
     const name = formData.name;
     const date = formData.date;
+    const availableStartDate = formData.availableStartDate
+    const availableEndDate = formData.availableEndDate
 
     const propertyNames = [];
     const propertyValues = [];
@@ -224,7 +226,7 @@ addCustomPropertiesForm.addEventListener("submit", async function (event)
         properties[propertyNames[i]] = propertyValues[i];
     }
 
-    await nomadSdk.addCustomProperties(assetId, name, date, properties);
+    await nomadSdk.addCustomProperties(assetId, name, date, properties, availableStartDate, availableEndDate);
 });
 
 function getElements(form)
