@@ -845,5 +845,25 @@
         <button type="submit">Submit</button>
     </form>
 
+    <h3>Update Asset Security</h3>
+    <form id="updateAssetSecurityForm">
+        <label for="assetId">Asset Id</label>
+        <input type="text" id="assetId" required>
+
+        <label for="inheritSecurity">Inherit Security</label>
+        <select id="inheritSecurity">
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <label for="securityGroups">Security Groups</label>
+        <select id="updateAssetSecuritySecurityGroupsSelect" multiple></select>
+
+        <label for="securityUsers">Security Users</label>
+        <select id="updateAssetSecuritySecurityUsersSelect" multiple></select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
 </body>
 </html>

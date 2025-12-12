@@ -342,3 +342,13 @@ To update the language of an asset, enter the id of the asset and select the lan
 > 📘 Note
 > 
 > For more information about the API call used got to [Update Asset Language](https://developer.nomad-cms.com/docs/update-asset-language)
+
+## Update Asset Security
+
+To update an asset's security, enter the id of the asset you want to update the security of, whether or not you want to inherit the security of the parent, and the security group(s) and user(s).
+
+![](images/update-asset-security.png)
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Update Asset Security](https://developer.nomad-cms.com/docs/update-asset-security)

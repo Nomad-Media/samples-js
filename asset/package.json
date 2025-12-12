@@ -6,7 +6,7 @@
     "build": "parcel build public/asset.html"
   },
   "dependencies": {
-    "@nomad-media/full": "^1.1.0",
+    "@nomad-media/full": "^1.1.24",
     "axios": "^1.9.0",
     "parcel": "^2.15.2"
   },

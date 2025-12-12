@@ -2,18 +2,114 @@ import NomadMediaSDK from "@nomad-media/full";
 import config from "../config.js";
 const nomadSDK = new NomadMediaSDK(config);
 
-const collectionContentDefinitionId = "20352932-05d2-4a7a-8821-06fcf4438ced";
-const labelContentDefinitionId = "fc710473-d014-4b2a-b812-c98255e32046";
-const languageContentDefinitionId = "e4b10c04-1878-4830-a115-e42d52705059";
-const tagContentDefinitionId = "c806783c-f127-48ae-90c9-32175f4e1fff";
+const archiveAssetForm = document.getElementById("archiveAssetForm");
+const batchActionForm = document.getElementById("batchActionForm");
+const batchActionActionArgumentsDiv = document.getElementById("batchActionActionArgumentsDiv");
+const batchActionAddActionArgumentButton = document.getElementById("batchActionAddActionArgumentButton");
+const buildMediaForm = document.getElementById("buildMediaForm");
+const buildMediaSourcesDiv = document.getElementById("buildMediaSourcesDiv");
+const buildMediaAddSourceButton = document.getElementById("buildMediaAddSourceButton");
+const buildMediaTagsSelect = document.getElementById("buildMediaTagsSelect");
+const buildMediaCollectionsSelect = document.getElementById("buildMediaCollectionsSelect");
+const buildMediaRelatedContentsContentDefinitionsSelect = document.getElementById("buildMediaRelatedContentsContentDefinitionsSelect");
+const buildMediaRelatedContentsSelect = document.getElementById("buildMediaRelatedContentsSelect");
+const clipAssetForm = document.getElementById("clipAssetForm");
+const clipAssetTagsSelect = document.getElementById("clipAssetTagsSelect");
+const clipAssetCollectionsSelect = document.getElementById("clipAssetCollectionsSelect");
+const clipAssetRelatedContentsContentDefinitionsSelect = document.getElementById("clipAssetRelatedContentsContentDefinitionsSelect");
+const clipAssetRelatedContentsSelect = document.getElementById("clipAssetRelatedContentsSelect");
+const copyAssetForm = document.getElementById("copyAssetForm");
+const copyAssetActionArgumentsDiv = document.getElementById("copyAssetActionArgumentsDiv");
+const copyAssetAddActionArgumentButton = document.getElementById("copyAssetAddActionArgumentButton");
+const createAnnotationForm = document.getElementById("createAnnotationForm");
+const createAnnotationCountrySelect = document.getElementById("createAnnotationCountrySelect");
+const createAssetAdBreakForm = document.getElementById("createAssetAdBreakForm");
+const createAssetAdBreakTagsSelect = document.getElementById("createAssetAdBreakTagsSelect");
+const createAssetAdBreakLabelsSelect = document.getElementById("createAssetAdBreakLabelsSelect");
+const createFolderAssetForm = document.getElementById("createFolderAssetForm");
+const createPlaceholderAssetForm = document.getElementById("createPlaceholderAssetForm");
+const createScreenshotAtTimecodeForm = document.getElementById("createScreenshotAtTimecodeForm");
+const deleteAnnotationForm = document.getElementById("deleteAnnotationForm");
+const deleteAssetForm = document.getElementById("deleteAssetForm");
+const deleteAssetAdBreakForm = document.getElementById("deleteAssetAdBreakForm");
+const downloadArchiveAssetForm = document.getElementById("downloadArchiveAssetForm");
+const duplicateAssetForm = document.getElementById("duplicateAssetForm");
+const getAnnotationsForm = document.getElementById("getAnnotationsForm");
+const getAssetForm = document.getElementById("getAssetForm");
+const getAssetAdBreaksForm = document.getElementById("getAssetAdBreaksForm");
+const getAssetChildNodesForm = document.getElementById("getAssetChildNodesForm");
+const getAssetDetailsForm = document.getElementById("getAssetDetailsForm");
+const getAssetManifestWithCookiesForm = document.getElementById("getAssetManifestWithCookiesForm");
+const getAssetMetadataSummaryForm = document.getElementById("getAssetMetadataSummaryForm");
+const getAssetParentFoldersForm = document.getElementById("getAssetParentFoldersForm");
+const getAssetScreenshotDetailsForm = document.getElementById("getAssetScreenshotDetailsForm");
+const getAssetSegmentDetailsForm = document.getElementById("getAssetSegmentDetailsForm");
+const getUserUploadPartsForm = document.getElementById("getUserUploadPartsForm");
+const getUserUploadsForm = document.getElementById("getUserUploadsForm");
+const importAnnotationsForm = document.getElementById("importAnnotationsForm");
+const importAnnotationsDiv = document.getElementById("importAnnotationsDiv");
+const importAnnotationsAddAnnotationButton = document.getElementById("importAnnotationsAddAnnotationButton");
+const indexAssetForm = document.getElementById("indexAssetForm");
+const localRestoreAssetForm = document.getElementById("localRestoreAssetForm");
+const moveAssetForm = document.getElementById("moveAssetForm");
+const moveAssetActionArgumentsDiv = document.getElementById("moveAssetActionArgumentsDiv");
+const moveAssetAddActionArgumentButton = document.getElementById("moveAssetAddActionArgumentButton");
+const recordsAssetTrackingBeaconForm = document.getElementById("recordsAssetTrackingBeaconForm");
+const recordsAssetTrackingBeaconLiveChannelSelect = document.getElementById("recordsAssetTrackingBeaconLiveChannelSelect");
+const registerAssetForm = document.getElementById("registerAssetForm");
+const registerAssetTagsSelect = document.getElementById("registerAssetTagsSelect");
+const registerAssetCollectionsSelect = document.getElementById("registerAssetCollectionsSelect");
+const registerAssetRelatedContentsContentDefinitionsSelect = document.getElementById("registerAssetRelatedContentsContentDefinitionsSelect");
+const registerAssetRelatedContentsSelect = document.getElementById("registerAssetRelatedContentsSelect");
+const reprocessAssetForm = document.getElementById("reprocessAssetForm");
+const restoreAssetForm = document.getElementById("restoreAssetForm");
+const shareAssetForm = document.getElementById("shareAssetForm");
+const startWorkflowForm = document.getElementById("startWorkflowForm");
+const startWorkflowActionArgumentsDiv = document.getElementById("startWorkflowActionArgumentsDiv");
+const startWorkflowAddActionArgumentButton = document.getElementById("startWorkflowAddActionArgumentButton");
+const transcribeAssetForm = document.getElementById("transcribeAssetForm");
+const transcribeAssetDiv = document.getElementById("transcribeAssetDiv");
+const transcribeAssetAddTranscriptButton = document.getElementById("transcribeAssetAddTranscriptButton");
+const updateAnnotationForm = document.getElementById("updateAnnotationForm");
+const updateAnnotationCountrySelect = document.getElementById("updateAnnotationCountrySelect");
+const updateAssetForm = document.getElementById("updateAssetForm");
+const updateAssetCustomPropertiesDiv = document.getElementById("updateAssetCustomPropertiesDiv");
+const updateAssetAddCustomPropertyButton = document.getElementById("updateAssetAddCustomPropertyButton");
+const updateAssetAdBreakForm = document.getElementById("updateAssetAdBreakForm");
+const updateAssetAdBreakTagsSelect = document.getElementById("updateAssetAdBreakTagsSelect");
+const updateAssetAdBreakLabelsSelect = document.getElementById("updateAssetAdBreakLabelsSelect");
+const updateAssetLanguageForm = document.getElementById("updateAssetLanguageForm");
+const updateAssetLanguageSelect = document.getElementById("updateAssetLanguageSelect");
+const updateAssetSecurityForm = document.getElementById("updateAssetSecurityForm");
 
-getCollectionList();
-getContentDefinitions();
-getCountryList();
-getLabelList();
-getLanguageList();
-getLiveChannels();
-getTagList();
+const updateAssetSecuritySecurityGroupsSelect = document.getElementById("updateAssetSecuritySecurityGroupsSelect");
+const updateAssetSecuritySecurityUsersSelect = document.getElementById("updateAssetSecuritySecurityUsersSelect");
+
+let collectionContentDefinitionId = null;
+let labelContentDefinitionId = null;
+let languageContentDefinitionId = null;
+let securityGroupContentDefinitionId = null;
+let tagContentDefinitionId = null;
+let userContentDefinitionId = null;
+
+async function initializeData()
+{
+    await getContentDefinitions();
+    
+    await Promise.all([
+        getCollectionList(),
+        getCountryList(),
+        getLabelList(),
+        getLanguageList(),
+        getLiveChannels(),
+        getSecurityGroupList(),
+        getTagList(),
+        getUserList()
+    ]);
+}
+
+// Call this instead
+initializeData();
 
 async function getContentDefinitions()
 {
@@ -22,6 +118,13 @@ async function getContentDefinitions()
 
     if (contentDefinitionItems)
     {
+        collectionContentDefinitionId = contentDefinitionItems.find(cd => cd.properties.title === "Collection").contentDefinitionId;
+        labelContentDefinitionId = contentDefinitionItems.find(cd => cd.properties.title === "Label").contentDefinitionId;
+        languageContentDefinitionId = contentDefinitionItems.find(cd => cd.properties.title === "Language").contentDefinitionId;
+        tagContentDefinitionId = contentDefinitionItems.find(cd => cd.properties.title === "Tag").contentDefinitionId;
+        securityGroupContentDefinitionId = contentDefinitionItems.find(cd => cd.properties.title === "Security Group").contentDefinitionId;
+        userContentDefinitionId = contentDefinitionItems.find(cd => cd.properties.title === "User").contentDefinitionId;
+
         for (let contentDefinition of contentDefinitionItems)
         {
             const option = document.createElement("option");
@@ -137,6 +240,23 @@ async function getLiveChannels()
     }
 }
 
+async function getSecurityGroupList()
+{
+    const securityGroupList = await getGroups(securityGroupContentDefinitionId);
+    
+    if (securityGroupList)
+    {
+        for (let securityGroupIdx = 0; securityGroupIdx < securityGroupList.length; ++securityGroupIdx)
+        {
+            let option = document.createElement("option");
+            option.value = securityGroupList[securityGroupIdx].id;
+            option.text = securityGroupList[securityGroupIdx].title;
+            updateAssetSecuritySecurityGroupsSelect.appendChild(option);
+        }
+        $(updateAssetSecuritySecurityGroupsSelect).select2();
+    }   
+}
+
 async function getTagList()
 {
     const tagList = await getGroups(tagContentDefinitionId);
@@ -160,6 +280,23 @@ async function getTagList()
         $(createAssetAdBreakTagsSelect).select2();
         $(registerAssetTagsSelect).select2();
         $(updateAssetAdBreakTagsSelect).select2();
+    }
+}
+
+async function getUserList()
+{
+    const userList = await getGroups(userContentDefinitionId);
+    
+    if (userList)
+    {
+        for (let userIdx = 0; userIdx < userList.length; ++userIdx)
+        {
+            let option = document.createElement("option");
+            option.value = userList[userIdx].id;
+            option.text = userList[userIdx].title;
+            updateAssetSecuritySecurityUsersSelect.appendChild(option);
+        }
+        $(updateAssetSecuritySecurityUsersSelect).select2();
     }
 }
 
@@ -931,6 +1068,22 @@ updateAssetLanguageForm.addEventListener("submit", async (event) =>
     await nomadSDK.updateAssetLanguage(
         formData.assetId,
         language.id
+    );
+});
+
+updateAssetSecurityForm.addEventListener("submit", async (event) => 
+{
+    event.preventDefault();
+    const formData = getElements(updateAssetSecurityForm);
+    console.log("formData", formData);
+
+    const securityGroup = JSON.parse(formData.updateAssetSecuritySecurityGroupsSelect);
+    const user = JSON.parse(formData.updateAssetSecuritySecurityUsersSelect);
+    await nomadSDK.updateAssetSecurity(
+        formData.assetId,
+        formData.inheritParentSecurity === "True",
+        securityGroup ? securityGroup.id : null,
+        user ? user.id : null
     );
 });
 
