@@ -3,3 +3,7 @@
 **/config.js
 **/.parcel-cache
 **/dist
+**/.env
+**/export/
+**/export-trial/
+**/export-trial-2/
