@@ -59,6 +59,7 @@ In the nomad-sdk/js directory there are two versions of the Nomad SDK. There is 
 | Content Groups | Shows how to create, delete, and manipulate content groups. | [Content Groups](https://github.com/Nomad-Media/samples-js/tree/main/content-groups)
 | Content Metadata | Shows how to manipulate asset metadata | [Content Admin](https://github.com/Nomad-Media/samples-js/tree/main/content-metadata)
 | Event Scheduler | Shows how to create, delete, and update and event and add and extend a live schedule to an event. | [Event Scheduler](https://github.com/Nomad-Media/samples-js/tree/main/event-scheduler)
+| Library Export | Shows how to export an entire library to a local folder: every file asset, its related files (mp3, mp4, transcripts, etc.) and all metadata in one manifest. | [Library Export](https://github.com/Nomad-Media/samples-js/tree/main/library-export)
 | Live Channel | Shows how to use live channels, live inputs, live outputs, schedule events, and live operators. | [Live Channel](https://github.com/Nomad-Media/samples-js/tree/main/live-channel)
 | Live Output Profile | Shows how to use live output profiles. | [Live Output Profile](https://github.com/Nomad-Media/samples-js/tree/main/live-output-profile)
 | Live Output Profile Group | Shows how to use live output profile groups. | [Live Output Profile Group](https://github.com/Nomad-Media/samples-js/tree/main/live-output-profile-group)

@@ -1,0 +1,11 @@
+{
+  "name": "library-export",
+  "main": "export.js",
+  "type": "module",
+  "scripts": {
+    "start": "node export.js"
+  },
+  "dependencies": {
+    "@nomad-media/full": "^1.1.0"
+  }
+}
