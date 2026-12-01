@@ -5,6 +5,7 @@ const nomadSdk = new NomadMediaSDK(config);
 const getConfigForm = document.getElementById("getConfigForm");
 const getServerTimeForm = document.getElementById("getServerTimeForm");
 const clearServerCacheForm = document.getElementById("clearServerCacheForm");
+const miscFunctionsForm = document.getElementById("miscFunctionsForm");
 
 getConfigForm.addEventListener("submit", async (event) =>
 {
@@ -12,7 +13,7 @@ getConfigForm.addEventListener("submit", async (event) =>
     const formData = getElements(getConfigForm);
     try
     {
-        const result = await nomadSdk.getConfig(formData.configKey);
+        const result = await nomadSdk.getConfig(Number(formData.configType));
         console.log(result);
     }
     catch (error)
@@ -41,6 +42,26 @@ clearServerCacheForm.addEventListener("submit", async (event) =>
     try
     {
         const result = await nomadSdk.clearServerCache();
+        console.log(result);
+    }
+    catch (error)
+    {
+        console.error(error);
+    }
+});
+
+miscFunctionsForm.addEventListener("submit", async (event) =>
+{
+    event.preventDefault();
+    const formData = getElements(miscFunctionsForm);
+    try
+    {
+        const result = await nomadSdk.miscFunctions(
+            formData.miscUrlPath,
+            formData.miscMethod,
+            formData.miscBody ? JSON.parse(formData.miscBody) : null,
+            formData.miscNotApiPath === "true"
+        );
         console.log(result);
     }
     catch (error)

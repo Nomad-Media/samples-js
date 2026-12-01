@@ -26,7 +26,7 @@ In the nomad-sdk/js directory there are two versions of the Nomad SDK. There is 
 
 ## Video Tracking Seconds
 
-To send the tracking data for the current seconds in the video player, enter the asset id for the video the user is watching you want to track, 0 for the tracking event and 120 for the seconds which is used for how often to send the video beacon progress tracking data.
+To send the tracking data for the current seconds in the video player, enter the asset id for the video the user is watching you want to track, 0 for the tracking event and 120 for the seconds which is used for how often to send the video beacon progress tracking data. Optionally, enter the live channel id, content id and profile id associated with the tracking event.
 
 ![](images/video-tracking-seconds.png)
 

@@ -33,7 +33,7 @@ Here is an example where the content definition is `Hero`
 ```javascript
 const nomadSdk = new NomadMediaSDK(config);
 
-const search = await nomadSdk.search(null, null, null,  [  
+const SEARCH_RESULTS = await nomadSdk.search(null, null, null,  [  
         {
             "fieldName": "contentDefinitionId",  
             "operator": "Equals",  
@@ -63,7 +63,7 @@ const search = await nomadSdk.search(null, null, null,  [
         },  
         {  
             "name": "image",  
-            "SearchResultFields": [  
+            "searchResultFields": [  
                 {  
                     "name": "fullUrl"  
                 }  
@@ -71,7 +71,7 @@ const search = await nomadSdk.search(null, null, null,  [
         },  
         {  
             "name": "movieFile",  
-            "SearchResultFields": [  
+            "searchResultFields": [  
                 {  
                     "name": "fullUrl"  
                 }  

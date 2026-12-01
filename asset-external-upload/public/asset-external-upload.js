@@ -71,7 +71,7 @@ placeholderForm.addEventListener("submit", async function(event)
 
     const parentDirectoryId = formData.parentDirectoryId;
     const assetName = formData.assetName;
-    const languageId = formData.languageSelect;
+    const languageId = formData.languageSelect ? JSON.parse(formData.languageSelect).id : null;
     const tagsSelectValue = formData.tagsSelect;
     const file = formData.file;
 
@@ -88,10 +88,14 @@ placeholderForm.addEventListener("submit", async function(event)
         assetName,
         placeholderInfo.id,
         null,
-        "replace",
+        "Replace",
         file,
         parentDirectoryId,
-        languageId
+        languageId,
+        null,
+        {
+            onProgress: (bytesUploaded, totalBytes) => console.log(`Uploaded ${bytesUploaded} of ${totalBytes} bytes`)
+        }
     );
 
     if (tags && tags.length > 0)

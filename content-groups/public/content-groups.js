@@ -47,7 +47,7 @@ addForm.addEventListener("submit", async function (event)
 
     const formData = getElements(addForm);
 
-    const contentIds = formData.contentIds ? formData.contentIds.split(",") : [];
+    const contentIds = formData.contentIds ? formData.contentIds.split(",").map(id => id.trim()) : [];
     const result = await nomadSdk.addContentsToContentGroup(formData.groupId, contentIds);
     console.log(result);
 });
@@ -58,7 +58,7 @@ removeForm.addEventListener("submit", async function (event)
 
     const formData = getElements(removeForm);
 
-    const contentIds = formData.contentIds ? formData.contentIds.split(",") : [];
+    const contentIds = formData.contentIds ? formData.contentIds.split(",").map(id => id.trim()) : [];
     const result = await nomadSdk.removeContentsFromContentGroup(formData.groupId, contentIds);
     console.log(result);
 });
@@ -79,7 +79,7 @@ shareForm.addEventListener("submit", async function (event)
 
     const formData = getElements(shareForm);
 
-    const userIds = formData.userIds ? formData.userIds.split(",") : [];
+    const userIds = formData.userIds ? formData.userIds.split(",").map(id => id.trim()) : [];
     const result = await nomadSdk.shareContentGroupWithUsers(formData.groupId, userIds);
     console.log(result);
 });
@@ -90,7 +90,7 @@ stopSharingForm.addEventListener("submit", async function (event)
 
     const formData = getElements(stopSharingForm);
 
-    const userIds = formData.userIds ? formData.userIds.split(",") : [];
+    const userIds = formData.userIds ? formData.userIds.split(",").map(id => id.trim()) : [];
     const result = await nomadSdk.stopSharingContentGroupWithUsers(formData.groupId, userIds);
     console.log(result);
 });
@@ -101,8 +101,8 @@ portalForm.addEventListener("submit", async function (event)
 
     const formData = getElements(portalForm);
 
-    const groupNames = formData.groupNames ? formData.groupNames.split(",") : [];
-    const result = await nomadSdk.getPortalGroups(groupNames, formData.portalId);
+    const groupNames = formData.groupNames ? formData.groupNames.split(",").map(name => name.trim()) : [];
+    const result = await nomadSdk.getPortalGroups(groupNames);
     console.log(result);
 });
 

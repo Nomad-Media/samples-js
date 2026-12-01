@@ -106,7 +106,7 @@ To stop sharing a content group with user(s), enter the id of the content group 
 
 ## Get Portal Groups
 
-To get portal groups, enter the names of the portal group(s) you want to get. The portal groups are SavedSearches, ContentGroups and SharedContentGroups. You can only see portal groups that you own or that have been shared with you.
+To get portal groups, enter the names of the portal group(s) you want to get. The portal groups are savedSearches, contentGroups and sharedContentGroups. You can only see portal groups that you own or that have been shared with you.
 
 ![](images/get-portal-groups.png)
 

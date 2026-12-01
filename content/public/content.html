@@ -52,10 +52,13 @@
     <h3>Create Content</h3>
     <form id="createForm">
         <label for="createContentContentDefinitionId">Content Definition Id:</label>
-        <input type="text" id="createContentCpmtemtDefinitionId" required>
+        <input type="text" id="createContentContentDefinitionId" required>
 
         <label for="createContentLanguageId">Language Id:</label>
-        <input type="text" id="createContentLanguageId" required>
+        <input type="text" id="createContentLanguageId">
+
+        <label for="createContentProperties">Properties (json):</label>
+        <input type="text" id="createContentProperties">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -141,11 +144,11 @@
 
     <h3>Delete Content</h3>
     <form id="deleteForm">
-        <label for="deleteContentDefinitionId">Content Definition Id:</label>
-        <input type="text" id="deleteContentDefinitionId" required>
+        <label for="deleteContentContentDefinitionId">Content Definition Id:</label>
+        <input type="text" id="deleteContentContentDefinitionId" required>
         
-        <label for="deleteId">Content Id:</label>
-        <input type="text" id="deleteId">
+        <label for="deleteContentContentId">Content Id:</label>
+        <input type="text" id="deleteContentContentId" required>
 
         <br><br>
         <button type="submit">Submit</button>

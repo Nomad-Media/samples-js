@@ -10,6 +10,8 @@ const clipLiveChannelForm = document.getElementById("clipLiveChannelForm");
 const refreshChannelsForm = document.getElementById("refreshChannelsForm");
 const nextEventForm = document.getElementById("nextEventForm");
 const startOutputTrackingForm = document.getElementById("startOutputTrackingForm");
+const recordLiveChannelFromHlsArtifactsForm = document.getElementById("recordLiveChannelFromHlsArtifactsForm");
+const getLiveChannelParticipantTokenForm = document.getElementById("getLiveChannelParticipantTokenForm");
 const moveScheduleEventForm = document.getElementById("moveScheduleEventForm");
 const addAssetScheduleEventForm = document.getElementById("addAssetScheduleEventForm");
 const getAssetScheduleEventForm = document.getElementById("getAssetScheduleEventForm");
@@ -55,14 +57,12 @@ const updateInputSourceType = document.getElementById("updateInputSourceType");
 
 const createChannelUrlDiv = document.getElementById("createChannelUrlDiv");
 const updateChannelUrlDiv = document.getElementById("updateChannelUrlDiv");
-const createInputSourceUrlDiv = document.getElementById("createSourceUrlDiv");
-const createInputSourcesDiv = document.getElementById("createInputSourcesDiv");
-const updateInputSourceUrlDiv = document.getElementById("updateSourceUrlDiv");
+const createInputSourceUrlDiv = document.getElementById("createInputSourceUrlDiv");
+const updateInputSourceUrlDiv = document.getElementById("updateInputSourceUrlDiv");
 
-const createInputSourceUrlLabel = document.getElementById("createSourceUrlLabel");
-const updateInputSourceUrlLabel = document.getElementById("updateSourceUrlLabel");
+const createInputSourceUrlLabel = document.getElementById("createInputSourceUrlLabel");
+const updateInputSourceUrlLabel = document.getElementById("updateInputSourceUrlLabel");
 
-const createInputAddSourcesButton = document.getElementById("createInputAddSourcesButton");
 
 const clipLiveChannelCollectionsSelect = document.getElementById("clipLiveChannelCollectionsSelect");
 const clipLiveChannelContentDefinitionsSelect = document.getElementById("clipLiveChannelContentDefinitionsSelect");
@@ -225,10 +225,13 @@ createChannelForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(createChannelForm);
-    const securityGroups = formData.createSecurityGroups ? formData.createSecurityGroups.split(",") : [];
+    const securityGroups = Array.from(createChannelForm.elements.createSecurityGroups.selectedOptions, option => option.value);
+    const externalOutputProfiles = formData.createChannelExternalOutputProfiles
+        ? formData.createChannelExternalOutputProfiles.split(",").map(id => ({ id: id.trim() }))
+        : undefined;
     console.log(await nomadSdk.createLiveChannel(
         formData.createChannelName,
-        formData.createChannelThumbnailImage,
+        formData.createChannelThumbnailImageId,
         formData.createChannelArchiveFolderAssetId,
         formData.createChannelEnableHighAvailability === "true",
         formData.createChannelEnableLiveClipping === "true",
@@ -236,7 +239,8 @@ createChannelForm.addEventListener("submit", async function (event)
         formData.createChannelIsOutputScreenshots === "true",
         formData.createChannelType,
         formData.createChannelUrl,
-        securityGroups
+        externalOutputProfiles,
+        securityGroups.length > 0 ? securityGroups : null
     ));
 });
 
@@ -252,11 +256,14 @@ updateChannelForm.addEventListener("submit", async function (event)
     event.preventDefault();
     const formData = getElements(updateChannelForm);
     const channel = JSON.parse(formData.updateChannelSelect);
-    const securityGroups = formData.updateSecurityGroups ? formData.updateSecurityGroups.split(",") : [];
+    const securityGroups = Array.from(updateChannelForm.elements.updateSecurityGroups.selectedOptions, option => option.value);
+    const externalOutputProfiles = formData.updateChannelExternalOutputProfiles
+        ? formData.updateChannelExternalOutputProfiles.split(",").map(id => ({ id: id.trim() }))
+        : undefined;
     console.log(await nomadSdk.updateLiveChannel(
         channel.id,
         formData.updateChannelName,
-        formData.updateChannelThumbnailImage,
+        formData.updateChannelThumbnailImageId,
         formData.updateChannelArchiveFolderAssetId,
         formData.updateChannelEnableHighAvailability === "true",
         formData.updateChannelEnableLiveClipping === "true",
@@ -264,7 +271,8 @@ updateChannelForm.addEventListener("submit", async function (event)
         formData.updateChannelIsOutputScreenshots === "true",
         formData.updateChannelType,
         formData.updateChannelUrl,
-        securityGroups
+        externalOutputProfiles,
+        securityGroups.length > 0 ? securityGroups : null
     ));
 });
 
@@ -291,6 +299,9 @@ clipLiveChannelForm.addEventListener("submit", async function (event)
         const parsedTags = JSON.parse(formData.clipLiveChannelTagsSelect);
         tags = Array.isArray(parsedTags) ? parsedTags : [parsedTags];
     }
+    const audioTracks = formData.audioTracks
+        ? formData.audioTracks.split(",").map(id => ({ id: id.trim() }))
+        : null;
     console.log(await nomadSdk.clipLiveChannel(
         liveChannel.id,
         formData.startTimeCode,
@@ -300,8 +311,9 @@ clipLiveChannelForm.addEventListener("submit", async function (event)
         tags,
         collections,
         relatedContent,
-        formData.videoBitrate,
-        formData.audioTracks
+        toInteger(formData.videoBitrate),
+        audioTracks,
+        formData.useHlsSegmentBasedClipping === "true"
     ));
 });
 
@@ -323,6 +335,27 @@ startOutputTrackingForm.addEventListener("submit", async function (event)
     event.preventDefault();
     const formData = getElements(startOutputTrackingForm);
     console.log(await nomadSdk.startOutputTracking(formData.channelId));
+});
+
+recordLiveChannelFromHlsArtifactsForm.addEventListener("submit", async function (event)
+{
+    event.preventDefault();
+    const formData = getElements(recordLiveChannelFromHlsArtifactsForm);
+    console.log(await nomadSdk.recordLiveChannelFromHlsArtifacts(
+        formData.recordChannelId,
+        formData.recordingBaseFileName,
+        formData.recordFolderAssetId,
+        formData.recordingStartDateTime,
+        Number(formData.recordingDurationSeconds),
+        formData.runInBackground === "true"
+    ));
+});
+
+getLiveChannelParticipantTokenForm.addEventListener("submit", async function (event)
+{
+    event.preventDefault();
+    const formData = getElements(getLiveChannelParticipantTokenForm);
+    console.log(await nomadSdk.getLiveChannelParticipantToken(formData.participantTokenChannelId));
 });
 
 moveScheduleEventForm.addEventListener("submit", async function (event)
@@ -363,42 +396,7 @@ createInputSourceType.addEventListener("change", function (event)
     {
         createInputSourceUrlLabel.innerHTML = "Enter Source Video URL<br>\
                                                Must start with http or rtmp";
-        createInputSourcesDiv.hidden = sourceType === "RTMP_PULL";
     }
-});
-
-createInputAddSourcesButton.addEventListener("click", function (event)
-{
-    event.preventDefault();
-    let ipLabel = document.createElement("label");
-    ipLabel.setAttribute("for", "ipInput");
-    ipLabel.textContent = "Ip:";
-    createInputSourcesDiv.appendChild(ipLabel);
-
-    let ipInput = document.createElement("input");
-    ipInput.setAttribute("type", "createInputSources");
-    ipInput.setAttribute("name", "ipInputName");
-    createInputSourcesDiv.appendChild(ipInput);
-
-    let portLabel = document.createElement("label");
-    portLabel.setAttribute("for", "portInput");
-    portLabel.textContent = "Port:";
-    createInputSourcesDiv.appendChild(portLabel);
-
-    let portInput = document.createElement("input");
-    portInput.setAttribute("type", "createInputSources");
-    portInput.setAttribute("name", "portInputName");
-    createInputSourcesDiv.appendChild(portInput);
-
-    let urlLabel = document.createElement("label");
-    urlLabel.setAttribute("for", "urlInput");
-    urlLabel.textContent = "Url:";
-    createInputSourcesDiv.appendChild(urlLabel);
-
-    let urlInput = document.createElement("input");
-    urlInput.setAttribute("type", "createInputSources");
-    urlInput.setAttribute("name", "urlInputName");
-    createInputSourcesDiv.appendChild(urlInput);
 });
 
 createInputForm.addEventListener("submit", async function (event)
@@ -407,12 +405,12 @@ createInputForm.addEventListener("submit", async function (event)
     const formData = getElements(createInputForm);
     console.log(await nomadSdk.createLiveInput(
         formData.createInputName,
-        formData.createInputSource,
-        formData.createInputType,
+        formData.createInputSourceUrl,
+        formData.createInputSourceType,
         formData.createInputIsStandard === "true",
         formData.createInputVideoAssetId,
-        formData.createInputDestinations ? formData.createInputDestinations.split(",") : [],
-        formData.createInputSources ? formData.createInputSources.split(",") : []
+        formData.createInputDestinations ? JSON.parse(formData.createInputDestinations) : undefined,
+        formData.createInputSources ? JSON.parse(formData.createInputSources) : undefined
     ));
 });
 
@@ -440,12 +438,12 @@ updateInputForm.addEventListener("submit", async function (event)
     console.log(await nomadSdk.updateLiveInput(
         formData.updateInputId,
         formData.updateInputName,
-        formData.updateInputSource,
-        formData.updateInputType,
+        formData.updateInputSourceUrl,
+        formData.updateInputSourceType,
         formData.updateInputIsStandard === "true",
         formData.updateInputVideoAssetId,
-        formData.updateInputDestinations ? formData.updateInputDestinations.split(",") : [],
-        formData.updateInputSources ? formData.updateInputSources.split(",") : []
+        formData.updateInputDestinations ? JSON.parse(formData.updateInputDestinations) : undefined,
+        formData.updateInputSources ? JSON.parse(formData.updateInputSources) : undefined
     ));
 });
 
@@ -479,14 +477,13 @@ updateAssetScheduleEventForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(updateAssetScheduleEventForm);
+    const asset = formData.assetId ? { id: formData.assetId, name: formData.assetName } : undefined;
     console.log(await nomadSdk.updateAssetScheduleEvent(
         formData.scheduleEventId,
         formData.channelId,
-        formData.assetId,
-        formData.assetName,
-        formData.IsLoop === "true",
-        formData.DurationTimeCode,
-        formData.previousId
+        asset,
+        formData.isLoop === "true",
+        formData.durationTimeCode
     ));
 });
 
@@ -564,14 +561,20 @@ startChannelForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(startChannelForm);
-    await nomadSdk.startLiveChannel(formData.startLiveChannelId);
+    await nomadSdk.startLiveChannel(
+        formData.startChannelId,
+        formData.waitForStart === "true"
+    );
 });
 
 stopChannelForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(stopChannelForm);
-    await nomadSdk.stopLiveChannel(formData.stopLiveChannelId);
+    await nomadSdk.stopLiveChannel(
+        formData.stopChannelId,
+        formData.waitForStop === "true"
+    );
 });
 
 deleteChannelForm.addEventListener("submit", async function (event)
@@ -619,15 +622,17 @@ createOutputForm.addEventListener("submit", async function (event)
         formData.name,
         outputType,
         formData.isActive === "true",
-        formData.audioBitrate,
+        toInteger(formData.audioBitrate),
         formData.outputStreamKey,
         formData.outputUrl,
-        formData.secondaryOutputStreamKey,
+        formData.secondaryOutputKey,
         formData.secondaryOutputUrl,
-        formData.videoBitrate,
+        toInteger(formData.videoBitrate),
         formData.videoBitrateMode,
         formData.videoCodec,
-        formData.videoFramesPerSecond
+        formData.videoFramesPerSecond ? parseFloat(formData.videoFramesPerSecond) : null,
+        toInteger(formData.videoHeight),
+        toInteger(formData.videoWidth)
     ));
 });
 
@@ -648,15 +653,17 @@ updateOutputForm.addEventListener("submit", async function (event)
         formData.name,
         outputType,
         formData.isActive === "true",
-        formData.audioBitrate,
+        toInteger(formData.audioBitrate),
         formData.outputStreamKey,
         formData.outputUrl,
-        formData.secondaryOutputStreamKey,
+        formData.secondaryOutputKey,
         formData.secondaryOutputUrl,
-        formData.videoBitrate,
+        toInteger(formData.videoBitrate),
         formData.videoBitrateMode,
         formData.videoCodec,
-        formData.videoFramesPerSecond
+        formData.videoFramesPerSecond ? parseFloat(formData.videoFramesPerSecond) : null,
+        toInteger(formData.videoHeight),
+        toInteger(formData.videoWidth)
     ));
 });
 
@@ -684,11 +691,12 @@ createOutputGroupForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(createOutputGroupForm);
-    const manifestType = formData.manifestType || "both";
+    const manifestType = getManifestType(createOutputGroupForm.elements.manifestType) || "BOTH";
     const createOutputGroupType = formData.createOutputGroupTypeSelect ? JSON.parse(formData.createOutputGroupTypeSelect) : null;
     let createOutputGroupArchiveOutputProfileValue = formData.createOutputGroupArchiveOutputProfile ? JSON.parse(formData.createOutputGroupArchiveOutputProfile) : null;
     if (createOutputGroupArchiveOutputProfileValue && createOutputGroupArchiveOutputProfileValue.id === "null") createOutputGroupArchiveOutputProfileValue = null;
-    const createOutputGroupOutputProfiles = formData.createOutputGroupOutputProfiles ? JSON.parse(formData.createOutputGroupOutputProfiles) : null;
+    let createOutputGroupOutputProfiles = formData.createOutputGroupOutputProfiles ? JSON.parse(formData.createOutputGroupOutputProfiles) : null;
+    if (createOutputGroupOutputProfiles && !Array.isArray(createOutputGroupOutputProfiles)) createOutputGroupOutputProfiles = [createOutputGroupOutputProfiles];
     console.log(await nomadSdk.createLiveOutputProfileGroup(
         formData.name,
         formData.isEnabled === "true",
@@ -704,16 +712,13 @@ updateOutputGroupForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(updateOutputGroupForm);
-    let manifestType = formData.manifestType;
-    if (manifestType !== "")
-    {
-        manifestType = typeof manifestType === "string" ? manifestType : "both";
-    }
+    const manifestType = getManifestType(updateOutputGroupForm.elements.updateManifestType);
     const updateOutputGroupType = formData.updateOutputGroupTypeSelect ? JSON.parse(formData.updateOutputGroupTypeSelect) : null;
     let updateOutputGroupArchiveOutputProfileValue = formData.updateOutputGroupArchiveOutputProfile ? JSON.parse(formData.updateOutputGroupArchiveOutputProfile) : null;
     if (updateOutputGroupArchiveOutputProfileValue && updateOutputGroupArchiveOutputProfileValue.id === "null") updateOutputGroupArchiveOutputProfileValue = null;
     let updateOutputGroupOutputProfiles = formData.updateOutputGroupOutputProfiles;
     updateOutputGroupOutputProfiles = updateOutputGroupOutputProfiles ? JSON.parse(updateOutputGroupOutputProfiles) : null;
+    if (updateOutputGroupOutputProfiles && !Array.isArray(updateOutputGroupOutputProfiles)) updateOutputGroupOutputProfiles = [updateOutputGroupOutputProfiles];
     console.log(await nomadSdk.updateLiveOutputProfileGroup(
         formData.id,
         formData.name,
@@ -755,8 +760,8 @@ startBroadcastForm.addEventListener("submit", async function (event)
         formData.startBroadcastPrerollAssetId,
         formData.startBroadcastPostrollAssetId,
         formData.startBroadcastLiveInputId,
-        formData.startBroadcastRelatedAssetIds ? formData.startBroadcastRelatedAssetIds.split(",") : [],
-        formData.startBroadcastTagIds ? formData.startBroadcastTagIds.split(",") : []
+        formData.startBroadcastRelatedContentIds ? formData.startBroadcastRelatedContentIds.split(",").map(id => id.trim()) : [],
+        formData.startBroadcastTagIds ? formData.startBroadcastTagIds.split(",").map(id => id.trim()) : []
     );
 });
 
@@ -785,26 +790,38 @@ startSegmentForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(startSegmentForm);
-    await nomadSdk.startSegments(formData.startSegmentChannelId);
+    await nomadSdk.startSegment(formData.startSegmentChannelId);
 });
 
 cancelSegmentForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(cancelSegmentForm);
-    console.log(await nomadSdk.cancelSegments(formData.cancelSegmentChannelId));
+    console.log(await nomadSdk.cancelSegment(formData.cancelSegmentChannelId));
 });
 
 completeSegmentForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(completeSegmentForm);
-    await nomadSdk.completeSegments(
+    await nomadSdk.completeSegment(
         formData.completeSegmentChannelId,
-        formData.completeSegmentRelatedAssetIds ? formData.completeSegmentRelatedAssetIds.split(",") : [],
-        formData.completeSegmentTagIds ? formData.completeSegmentTagIds.split(",") : []
+        formData.completeSegmentRelatedContentIds ? formData.completeSegmentRelatedContentIds.split(",").map(id => id.trim()) : [],
+        formData.completeSegmentTagIds ? formData.completeSegmentTagIds.split(",").map(id => id.trim()) : []
     );
 });
+
+function toInteger(value)
+{
+    return value ? parseInt(value, 10) : null;
+}
+
+function getManifestType(select)
+{
+    const values = Array.from(select.selectedOptions, option => option.value);
+    if (values.length > 1) return "BOTH";
+    return values.length === 1 ? values[0] : null;
+}
 
 function getElements(form)
 {

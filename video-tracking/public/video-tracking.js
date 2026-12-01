@@ -14,8 +14,11 @@ videoTrackingForm.addEventListener("submit", async function (event)
     {
         const trackingInfo = await nomadSdk.getVideoTracking(
             formData.assetId,
-            formData.trackingEvent,
-            formData.seconds
+            formData.trackingEvent !== null ? Number(formData.trackingEvent) : null,
+            formData.seconds !== null ? Number(formData.seconds) : null,
+            formData.liveChannelId,
+            formData.contentId,
+            formData.profileId
         );
         console.log(trackingInfo);
     }

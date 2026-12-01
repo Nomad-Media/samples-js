@@ -2,8 +2,8 @@
   "name": "account",
   "type": "module",
   "scripts": {
-    "start": "parcel public/content-group.html --port 4200",
-    "build": "parcel build public/content-group.html"
+    "start": "parcel public/content-groups.html --port 4200",
+    "build": "parcel build public/content-groups.html"
   },
   "dependencies": {
     "@nomad-media/full": "^1.1.0",

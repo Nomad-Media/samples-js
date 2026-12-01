@@ -24,6 +24,14 @@ Then open a webpage and go to localhost:4200.
 
 In the nomad-sdk/js directory there are two versions of the Nomad SDK. There is the sdk.min.js file which is a minified version of the sdk, and the sdk-debug.js file which is a concatenated version of the sdk. The sdk-debug file will show you all the parameter documentation and readable code.
 
+## Get User
+
+To get the current user, click submit under "Get User". The user is printed to the console.
+
+> 📘 Note
+> 
+> For more information about the API call used go to [Get User](https://developer.nomad-cms.com/docs/get-user)
+
 ## Update User
 
 To update the user, enter the user information you want to update.

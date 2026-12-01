@@ -56,7 +56,7 @@ To get all dynamic contents, click submit under Get Dynamic Contents.
 
 ## Get Media Group
 
-To get a media group, enter the id of the media group you want to get.
+To get a media group, enter the id of the media group you want to get. Optionally, enter the ids to filter the results by and the language id to localize the response.
 
 ![](images/get-media-group.png)
 
@@ -106,7 +106,7 @@ To get the favorites and continue watching lists of IDs for the logged in user, 
 
 ## Get My Group
 
-To get a user's group, enter the id of the group.
+To get a user's group, enter the id of the group. Optionally, enter the ids to filter the results by.
 
 ![](images/get-my-group.png)
 
@@ -116,7 +116,7 @@ To get a user's group, enter the id of the group.
 
 ## Clear Watchlist
 
-To clear a user's watchlist, click submit under Clear Watchlist.
+To clear a user's watchlist, enter the id of the user whose watchlist you want to clear.
 
 ![](images/clear-watchlist.png)
 

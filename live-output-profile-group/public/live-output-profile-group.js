@@ -70,7 +70,7 @@ createLiveOutputProfileGroupForm.addEventListener("submit", async function (even
     archiveOutputProfiles = archiveOutputProfiles && archiveOutputProfiles.id === "" ? null : archiveOutputProfiles;
 
     let outputProfiles = formData.createLiveOutputGroupLiveOutputProfilesSelect ? JSON.parse(formData.createLiveOutputGroupLiveOutputProfilesSelect) : null;
-    outputProfiles = outputProfiles && outputProfiles.id === "" ? null : outputProfiles;
+    outputProfiles = outputProfiles && !Array.isArray(outputProfiles) ? [outputProfiles] : outputProfiles;
 
     await nomadSdk.createLiveOutputProfileGroup(
         formData.name,
@@ -122,7 +122,7 @@ updateLiveOutputProfileGroupForm.addEventListener("submit", async function (even
     archiveOutputProfiles = archiveOutputProfiles && archiveOutputProfiles.id === "" ? null : archiveOutputProfiles;
 
     let outputProfiles = formData.updateLiveOutputGroupLiveOutputProfilesSelect ? JSON.parse(formData.updateLiveOutputGroupLiveOutputProfilesSelect) : null;
-    outputProfiles = outputProfiles && outputProfiles.id === "" ? null : outputProfiles;
+    outputProfiles = outputProfiles && !Array.isArray(outputProfiles) ? [outputProfiles] : outputProfiles;
 
     await nomadSdk.updateLiveOutputProfileGroup(
         formData.id,

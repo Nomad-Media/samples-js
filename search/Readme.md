@@ -30,7 +30,7 @@ To search, enter the info below.
 
 ![](images/search.png)
 
-When you click on add filters, you will see new text fields asking for the field name, operator, and value. If you want to remove the filter, click remove filter. You can add as many filters as you want.
+When you click on add filters, you will see new fields asking for the field name, the operator (selected from the list), and the value. If you want to remove the filter, click remove filter. You can add as many filters as you want.
 
 ![](images/search-filter.png)
 
@@ -41,3 +41,7 @@ When you click on add sort field, you will see new text fields asking for the fi
 > 📘 Note
 > 
 > For more information about the API call used go to [Search](https://developer.nomad-cms.com/docs/search-api)
+
+## Analyze Mapping Conflicts
+
+To analyze content definitions for identifier field mapping conflicts, optionally enter the maximum number of records to scan per content definition.

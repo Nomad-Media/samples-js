@@ -66,7 +66,7 @@ To update a live channel, enter the channel name , the id of the thumbnail image
 
 ## Clip Live Channel
 
-To clip a live channel, select the channel you want to clip. Then enter the start time code, and if you want the clip to be more than a frame, the end time code, and the id of the output folder asset. Optionally, add the title, tags, collections, related content, video bit rate, and audio tracks you want to add to the clip.
+To clip a live channel, select the channel you want to clip. Then enter the start time code, and if you want the clip to be more than a frame, the end time code, and the id of the output folder asset. Optionally, add the title, tags, collections, related content, video bit rate, and the ids of the audio tracks (separated by comma) you want to add to the clip.
 
 ![](images/clip-live-channel.png)
 
@@ -156,7 +156,7 @@ To update a live input, enter the id of the input you want to update. Then enter
 
 ## Start Channel
 
-To start a live channel, enter the id of the channel you want to start.
+To start a live channel, enter the id of the channel you want to start. Set Wait For Start to true to wait until the channel is running.
 
 ![](images/start-live-channel.png)
 
@@ -166,7 +166,7 @@ To start a live channel, enter the id of the channel you want to start.
 
 ## Stop Channel
 
-To stop a live channel, enter the id of the channel you want to stop.
+To stop a live channel, enter the id of the channel you want to stop. Set Wait For Stop to true to wait until the channel is idle.
 
 ![](images/stop-live-channel.png)
 
@@ -243,6 +243,22 @@ To start tracking the output of a live channel, enter the id of the channel you 
 > 📘 Note
 > 
 > For more information about the API call used go to [Start Output Tracking](https://developer.nomad-cms.com/docs/start-output-tracking)
+
+## Record Live Channel From HLS Artifacts
+
+To record a live channel from its stored HLS artifacts, enter the id of the channel, the base file name of the recording, the id of the folder asset the recording is saved in, the recording start date time (UTC, ISO 8601), and the recording duration in seconds. Optionally, set Run In Background to true to process the recording asynchronously.
+
+> 📘 Note
+> 
+> For more information about the API call used go to [Record Live Channel From HLS Artifacts](https://developer.nomad-cms.com/docs/record-live-channel-from-hls-artifacts)
+
+## Get Live Channel Participant Token
+
+To get a participant token for a real-time live channel, enter the id of the channel.
+
+> 📘 Note
+> 
+> For more information about the API call used go to [Get Live Channel Participant Token](https://developer.nomad-cms.com/docs/get-live-channel-participant-token)
 
 ## Move Schedule Event
 

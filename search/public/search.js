@@ -3,6 +3,7 @@ import config from "../config.js";
 const nomadSdk = new NomadMediaSDK(config);
 
 const searchForm = document.getElementById("searchForm");
+const analyzeMappingConflictsForm = document.getElementById("analyzeMappingConflictsForm");
 
 const filtersDiv = document.getElementById("filtersDiv");
 const sortFieldsDiv = document.getElementById("sortFieldsDiv");
@@ -27,10 +28,18 @@ addFilterButton.addEventListener('click', function(event)
     operationLabel.setAttribute("for", "operator");
     operationLabel.textContent = "Operator:";
 
-    let operator = document.createElement("input");
-    operator.setAttribute("type", "text");
+    let operator = document.createElement("select");
     operator.setAttribute("name", "operator");
     operator.required = true;
+
+    for (let operatorName of ["Equals", "NotEquals", "Contains", "NotContains", "Like", "NotLike",
+        "LessThan", "GreaterThan", "LessThanEquals", "GreaterThanEquals"])
+    {
+        let operatorOption = document.createElement("option");
+        operatorOption.value = operatorName;
+        operatorOption.text = operatorName;
+        operator.appendChild(operatorOption);
+    }
 
     let valueLabel = document.createElement('label');
     valueLabel.setAttribute("for", "value");
@@ -168,25 +177,47 @@ searchForm.addEventListener("submit", async function (event)
         ? formData.fullUrlNames.split(",")
         : null;
 
+    const searchTextFields = formData.searchTextFields !== "" && formData.searchTextFields !== null && formData.searchTextFields !== undefined
+        ? formData.searchTextFields.split(",")
+        : null;
+
+    const pageOffset = formData.pageOffset !== null && !isNaN(Number(formData.pageOffset))
+        ? Number(formData.pageOffset)
+        : formData.pageOffset;
+
     const searchMovieInfo = await nomadSdk.search(
         formData.searchQuery,
-        formData.pageOffset,
-        formData.pageSize,
+        pageOffset,
+        formData.pageSize ? Number(formData.pageSize) : null,
         filters.length !== 0 ? filters : null,
         sortFields.length !== 0 ? sortFields : null,
         resultFieldNames,
+        formData.similarAssetId,
+        formData.minScore ? Number(formData.minScore) : null,
+        formData.excludeTotalRecordCount === "True",
+        formData.filterBinder ? Number(formData.filterBinder) : null,
         fullUrlNames,
         formData.distinctOnFieldName,
         formData.includeVideoClips === "True",
-        formData.similarAssetId,
-        formData.minScore,
-        formData.excludeTotalRecordCount,
-        formData.filterBinder,
         formData.useLlmSearch === "True",
-        formData.includeInternalFieldsInResults === "True"
+        formData.includeInternalFieldsInResults === "True",
+        searchTextFields
     );
 
     console.log(searchMovieInfo);
+});
+
+analyzeMappingConflictsForm.addEventListener("submit", async function (event)
+{
+    event.preventDefault();
+
+    const formData = getElements(analyzeMappingConflictsForm);
+
+    const mappingConflicts = await nomadSdk.analyzeMappingConflicts(
+        formData.maxRecordsPerContentDef ? Number(formData.maxRecordsPerContentDef) : null
+    );
+
+    console.log(mappingConflicts);
 });
 
 function getElements(form)
@@ -212,7 +243,7 @@ function getElements(form)
                     if (option.value.trim().toLowerCase() === option.label.trim().toLowerCase())
                     {
                         const value = option.value !== "" ? option.value : null;
-                        formData[input.id || input.name] = value;
+                        setFormValue(formData, input, value);
                     }
                     else
                     {
@@ -232,8 +263,20 @@ function getElements(form)
         else if (input.tagName === "INPUT" || input.tagName === "TEXTAREA")
         {
             const value = input.value !== "" ? input.value : null;
-            formData[input.id || input.name] = value;
+            setFormValue(formData, input, value);
         }
     }
     return formData;
+}
+
+function setFormValue(formData, input, value)
+{
+    if (!input.id && input.name in formData)
+    {
+        formData[input.name] = [].concat(formData[input.name], value);
+    }
+    else
+    {
+        formData[input.id || input.name] = value;
+    }
 }

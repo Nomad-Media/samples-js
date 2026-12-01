@@ -33,6 +33,9 @@
     <h1>Share</h1>
     <h3>Share</h3>
     <form id="shareForm">
+        <label for="id">Id:</label>
+        <input type="text" id="id" name="id">
+
         <label for="assetId">Asset Id:</label>
         <input type="text" id="assetId" name="assetId">
 
@@ -87,8 +90,11 @@
         <label for="shareId">Share Id:</label>
         <input type="text" id="shareId" name="shareId" required>
 
+        <label for="id">Id:</label>
+        <input type="text" id="id" name="id">
+
         <label for="assetId">Asset Id:</label>
-        <input type="text" id="assetId" name="assetId" required>
+        <input type="text" id="assetId" name="assetId">
 
         <label for="name">Name:</label>
         <input type="text" id="name" name="name">
@@ -144,8 +150,8 @@
         <label for="nomadUserIds">Nomad User Ids:</label>
         <input type="text" id="nomadUserIds" name="nomadUserIds" placeholder="Comma-separated">
 
-        <label for="externalUserIds">External User Ids:</label>
-        <input type="text" id="externalUserIds" name="externalUserIds" placeholder="Comma-separated">
+        <label for="externalUsers">External Users:</label>
+        <input type="text" id="externalUsers" name="externalUsers" placeholder="Comma-separated emails">
 
         <br><br>
         <button type="submit">Submit</button>

@@ -34,9 +34,25 @@ To archive an asset, enter the id of the asset you want to archive.
 > 
 > For more information about the API call used got to [Archive Asset](https://developer.nomad-cms.com/docs/archive-asset)
 
+## Auto Clip Asset
+
+To automatically clip the content region of a video asset, enter the id of the asset you want to auto clip. Optionally select whether to run the auto clip in the background, and enter the clip options: the title, the output folder id, the tags, the collections, the related contents, the internal master manifest url, the similarity threshold override, whether to do a full scan, and whether to submit the clip job.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Auto Clip Asset](https://developer.nomad-cms.com/docs/auto-clip-asset)
+
+## Build Media
+
+To build media, add the source(s) by clicking Add Source and entering the source asset id, start time code, and end time code of each source, and enter the id of the destination folder. Optionally enter the title, the tags, the collections, the related contents content definition and related contents, the video bitrate, and the audio track id(s) separated by comma.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Build Media](https://developer.nomad-cms.com/docs/build-media)
+
 ## Clip Asset
 
-To clip an asset, enter the id of the asset you want to clip, the start and end time codes, and the title. Optionally add the output folder id, the tags, the collections, the related contents, the video bitrate, and the audio tracks.
+To clip an asset, enter the id of the asset you want to clip, the start and end time codes, and the title. Optionally add the output folder id, the tags, the collections, the related contents, the video bitrate, the audio track id(s) separated by comma, and whether to use HLS segment based clipping.
 
 ![](images/clip-asset.png)
 
@@ -45,7 +61,7 @@ To clip an asset, enter the id of the asset you want to clip, the start and end 
 > For more information about the API call used got to [Clip asset](https://developer.nomad-cms.com/docs/clip-asset)
 
 ## Copy Asset
-To copy an asset, enter the id of the asset you want to copy and the id of the folder you want to copy the asset to under Destination Folder Id. Then optionally, enter the id and name of the batch action you want to add, the id of the content definition the asset is in, and the name of the schema.
+To copy an asset, enter the id(s) of the asset(s) you want to copy and the id of the folder you want to copy the asset to under Destination Folder Id. Then optionally, enter the id and name of the batch action you want to add, the id of the content definition the asset is in, the name of the schema, and whether the copy is resolver exempt.
 
 ![](images/copy-asset.png)
 
@@ -55,7 +71,7 @@ To copy an asset, enter the id of the asset you want to copy and the id of the f
 
 ## Create Annotation
 
-To create an annotation, enter the id of the asset you want to add the annotation to, the start time code, the country, the description, and the first and second keyword. If you want the annotation to be a clip instead of an image, enter an end time code. Optionally enter the content id and image url.
+To create an annotation, enter the id of the asset you want to add the annotation to and the start time code. Optionally enter the title, summary, and description. If you want the annotation to be a clip instead of an image, enter an end time code. Optionally enter the content id and image url.
 
 ![](images/create-annotation.png)
 
@@ -183,6 +199,14 @@ To get all asset ad breaks of an asset, enter the id of the asset you want to ge
 > 
 > For more information about the API call used got to [Get Asset Ad Break](https://developer.nomad-cms.com/docs/get-asset-ad-breaks)
 
+## Get Asset Child Nodes
+
+To get the child nodes of an asset, enter the id of the asset, the id of the folder, the sort column, whether to sort in descending order, the page index, and the page size.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Get Asset Child Nodes](https://developer.nomad-cms.com/docs/get-asset-child-nodes)
+
 ## Get Asset Details
 
 To get the details of an asset, enter the id of the asset.
@@ -223,9 +247,25 @@ To get all of the parent folders of an asset, enter the id of the asset and the 
 > 
 > For more information about the API call used got to [Get Asset Parent Folders](https://developer.nomad-cms.com/docs/get-asset-parent-folders)
 
+## Get Asset Screenshot Details
+
+To get the details of an asset screenshot, enter the id of the asset, the id of the segment, and the id of the screenshot.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Get Asset Screenshot Details](https://developer.nomad-cms.com/docs/get-asset-screenshot-details)
+
+## Get Asset Segment Details
+
+To get the details of an asset segment, enter the id of the asset and the id of the segment.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Get Asset Segment Details](https://developer.nomad-cms.com/docs/get-asset-segment-details)
+
 ## Get User Upload Parts
 
-To get all of the parts of an upload, enter the id of the asset that was uploaded.
+To get all of the parts of an upload, enter the id of the upload.
 
 ![](images/get-user-upload-parts.png)
 
@@ -262,6 +302,38 @@ To index an asset, enter the id of the asset.
 > 📘 Note
 > 
 > For more information about the API call used got to [Index Asset](https://developer.nomad-cms.com/docs/index-asset)
+
+## Local Restore Asset
+
+To locally restore an asset, enter the id of the asset. Optionally enter the profile and the source asset id(s).
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Local Restore Asset](https://developer.nomad-cms.com/docs/local-restore-asset)
+
+## Move Asset
+
+To move an asset, enter the id of the asset you want to move and the id of the folder you want to move the asset to under Destination Folder Id. Then optionally, enter the new name of the asset, the id and name of the batch action, the id of the content definition, the name of the schema, and whether the move is resolver exempt.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Move Asset](https://developer.nomad-cms.com/docs/move-asset)
+
+## Record Asset Tracking Beacon
+
+To record an asset tracking beacon, enter the id of the asset and select the tracking event. Optionally select the live channel and enter the content id, the second, and the profile id.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Record Asset Tracking Beacon](https://developer.nomad-cms.com/docs/records-asset-tracking-beacon)
+
+## Register Asset
+
+To register an asset, enter the bucket name and the object key. Optionally enter the asset id, the parent id, the display object key, the ETag, the tags, the collections, the related contents content definition and related contents, the sequencer, the asset status, the storage class, the asset type, the content length, the storage event name, the created date, the storage source ip address, whether to start the media processor, whether to delete missing assets, and the custom attribute(s) by clicking Add Custom Attribute.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Register Asset](https://developer.nomad-cms.com/docs/register-asset)
 
 ## Reprocess Asset
 
@@ -303,9 +375,17 @@ To start a workflow, enter the action argument you want to use and the target id
 > 
 > For more information about the API call used got to [Start Workflow](https://developer.nomad-cms.com/docs/start-workflow)
 
+## Transcribe Asset
+
+To transcribe an asset, enter the id of the asset and the id of the transcription. Then add the transcript line(s) by clicking Add Transcript and entering the start time code and content of each line.
+
+> 📘 Note
+> 
+> For more information about the API call used got to [Transcribe Asset](https://developer.nomad-cms.com/docs/transcribe-asset)
+
 ## Update Annotation
 
-To update an annotation, enter the id of the asset you want to add the annotation to and the id of the annotation. Then enter the start time code, the country, the description, and the first and second keyword. If you want the annotation to be a clip instead of an image, enter an end time code. Optionally enter the content id and image url.
+To update an annotation, enter the id of the asset you want to add the annotation to and the id of the annotation. Then enter the start time code, the title, the summary, and the description. If you want the annotation to be a clip instead of an image, enter an end time code. Optionally enter the content id and image url.
 
 ![](images/update-annotation.png)
 
@@ -315,7 +395,7 @@ To update an annotation, enter the id of the asset you want to add the annotatio
 
 ## Update Asset
 
-To update an asset, enter the id of the asset you want to update. Then enter the display name, display date, available start date, available end date, and/or custom properties you wish to update.
+To update an asset, enter the id of the asset you want to update. Then enter the display name, display date, available start date, available end date, and/or custom properties you wish to update. Optionally select whether the available start and end dates are specified.
 
 ![](images/update-asset.png)
 
@@ -345,7 +425,7 @@ To update the language of an asset, enter the id of the asset and select the lan
 
 ## Update Asset Security
 
-To update an asset's security, enter the id of the asset you want to update the security of, whether or not you want to inherit the security of the parent, and the security group(s) and user(s).
+To update an asset's security, enter the id of the asset you want to update the security of, whether or not you want to inherit the security of the parent, and the security group(s) and user(s). Optionally select whether to clear the public expiration date.
 
 ![](images/update-asset-security.png)
 

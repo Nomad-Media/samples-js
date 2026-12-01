@@ -53,3 +53,7 @@ To clear the server cache, click submit under Clear Server Cache.
 > 📘 Note
 > 
 > For more information about the API call used go to [Clear Server Cache](https://developer.nomad-cms.com/docs/clear-server-cache)
+
+## Misc Functions
+
+To call any Nomad endpoint that does not have a dedicated SDK function, enter the url path, choose the method, optionally enter a JSON body, choose whether the path is outside of /api, and click submit under Misc Functions.

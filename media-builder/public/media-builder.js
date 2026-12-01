@@ -102,12 +102,6 @@ ADD_MEDIA_BUILDER_ITEM_BUTTON.addEventListener('click', async function (event)
     endTimeCodeInput.type = 'text';
     endTimeCodeInput.id = 'endTimeCode';
 
-    let relatedContentsLabel = document.createElement('label');
-    relatedContentsLabel.textContent = 'Related Content Ids';
-    let relatedContentsSelect = document.createElement('input');
-    relatedContentsSelect.type = 'text';
-    relatedContentsSelect.id = 'relatedContentIds';
-
     let br1 = document.createElement('br');
     let br2 = document.createElement('br');
     let br3 = document.createElement('br');
@@ -119,8 +113,6 @@ ADD_MEDIA_BUILDER_ITEM_BUTTON.addEventListener('click', async function (event)
     ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(startTimeCodeInput);
     ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(endTimeCodeLabel);
     ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(endTimeCodeInput);
-    ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(relatedContentsLabel);
-    ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(relatedContentsSelect);
     ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(br1);
     ADD_MEDIA_BUILDER_ITEMS_DIV.appendChild(br2);
 
@@ -137,8 +129,6 @@ ADD_MEDIA_BUILDER_ITEM_BUTTON.addEventListener('click', async function (event)
         ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(startTimeCodeInput);
         ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(endTimeCodeLabel);
         ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(endTimeCodeInput);
-        ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(relatedContentsLabel);
-        ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(relatedContentsSelect);
         ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(br1);
         ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(br2);
         ADD_MEDIA_BUILDER_ITEMS_DIV.removeChild(br3);

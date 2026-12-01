@@ -19,7 +19,7 @@ getContentForm.addEventListener("submit", async function (event)
     await nomadSdk.getContent(
         formData.getContentContentId,
         formData.getContentContentDefinitionId,
-        formData.isRevision
+        formData.isRevision === "true"
     );
 });
 
@@ -31,7 +31,8 @@ createForm.addEventListener("submit", async function (event)
 
     await nomadSdk.createContent(
         formData.createContentContentDefinitionId,
-        formData.createContentLanguageId
+        formData.createContentLanguageId,
+        formData.createContentProperties ? JSON.parse(formData.createContentProperties) : null
     );
 });
 
@@ -44,7 +45,7 @@ updateForm.addEventListener("submit", async function (event)
     await nomadSdk.updateContent(
         formData.updateContentContentId,
         formData.updateContentContentDefinitionId,
-        formData.updateContentProperties,
+        JSON.parse(formData.updateContentProperties),
         formData.updateContentLanguageId
     );
 });

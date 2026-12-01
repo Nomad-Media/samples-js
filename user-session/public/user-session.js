@@ -4,15 +4,16 @@ const nomadSdk = new NomadMediaSDK(config);
 
 const getUserSessionForm = document.getElementById("getUserSessionForm");
 const changeSessionStatusForm = document.getElementById("changeSessionStatusForm");
-const deleteUserSessionForm = document.getElementById("deleteUserSessionForm");
 
 getUserSessionForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
 
+    const formData = getElements(getUserSessionForm);
+
     try
     {
-        const userSession = await nomadSdk.getUserSession();
+        const userSession = await nomadSdk.getUserSession(formData.userSessionId);
         console.log(userSession);
     }
     catch (error)
@@ -30,29 +31,11 @@ changeSessionStatusForm.addEventListener("submit", async function (event)
     try
     {
         const userSession = await nomadSdk.changeSessionStatus(
+            formData.userSessionId,
             formData.changeSessionStatus,
             formData.applicationId
         );
         console.log(userSession);
-    }
-    catch (error)
-    {
-        console.error(error);
-    }
-});
-
-deleteUserSessionForm.addEventListener("submit", async function (event)
-{
-    event.preventDefault();
-
-    const formData = getElements(deleteUserSessionForm);
-
-    try
-    {
-        const result = await nomadSdk.deleteUserSession(
-            formData.sessionId
-        );
-        console.log(result);
     }
     catch (error)
     {

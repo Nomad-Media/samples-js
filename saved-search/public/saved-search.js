@@ -71,7 +71,7 @@ function addFilterFields(div)
 
     let valueLabel = document.createElement('label');
     valueLabel.setAttribute("for", "value");
-    valueLabel.textContent = "Value:";
+    valueLabel.textContent = "Values (comma-separated):";
 
     let value = document.createElement("input");
     value.setAttribute("type", "text");
@@ -261,7 +261,7 @@ addSavedSearchForm.addEventListener('submit', async function(event)
         filters.push({
             fieldName: fieldNames[i],
             operator: operators[i],
-            values: values[i].split(",")
+            values: values[i].split(",").map(value => value.trim())
         });
     }
 
@@ -285,16 +285,16 @@ addSavedSearchForm.addEventListener('submit', async function(event)
         formData.get("featured") === "true",
         formData.get("bookmarked") === "true",
         formData.get("public") === "true",
-        formData.get("sequence"),
-        formData.get("type"),
+        getNumber(formData, "sequence"),
+        getNumber(formData, "type"),
         formData.get("query"),
-        formData.get("offset"),
-        formData.get("size"),
+        getNumber(formData, "offset"),
+        getNumber(formData, "size"),
         filters,
         sortFields,
         searchResultFields,
         formData.get("similarAssetId"),
-        formData.get("minScore"),
+        getNumber(formData, "minScore"),
         formData.get("excludeTotalRecordCount") === "true",
         formData.get("filterBinder")
     );
@@ -341,15 +341,7 @@ patchSavedSearchForm.addEventListener('submit', async function(event)
         formData.get("featured") === "true",
         formData.get("bookmarked") === "true",
         formData.get("public") === "true",
-        formData.get("sequence"),
-        formData.get("type"),
-        formData.get("query"),
-        formData.get("offset"),
-        formData.get("size"),
-        formData.get("similarAssetId"),
-        formData.get("minScore"),
-        formData.get("excludeTotalRecordCount") === "true",
-        formData.get("filterBinder")
+        getNumber(formData, "sequence")
     );
     console.log(result);
 });
@@ -372,7 +364,7 @@ updateSavedSearchForm.addEventListener('submit', async function(event)
         filters.push({
             fieldName: fieldNames[i],
             operator: operators[i],
-            values: values[i].split(",")
+            values: values[i].split(",").map(value => value.trim())
         });
     }
 
@@ -397,16 +389,16 @@ updateSavedSearchForm.addEventListener('submit', async function(event)
         formData.get("featured") === "true",
         formData.get("bookmarked") === "true",
         formData.get("public") === "true",
-        formData.get("sequence"),
-        formData.get("type"),
+        getNumber(formData, "sequence"),
+        getNumber(formData, "type"),
         formData.get("query"),
-        formData.get("offset"),
-        formData.get("size"),
+        getNumber(formData, "offset"),
+        getNumber(formData, "size"),
         filters,
         sortFields,
         searchResultFields,
         formData.get("similarAssetId"),
-        formData.get("minScore"),
+        getNumber(formData, "minScore"),
         formData.get("excludeTotalRecordCount") === "true",
         formData.get("filterBinder")
     );
@@ -431,7 +423,7 @@ getSearchSavedForm.addEventListener('submit', async function(event)
         filters.push({
             fieldName: fieldNames[i],
             operator: operators[i],
-            values: values[i].split(",")
+            values: values[i].split(",").map(value => value.trim())
         });
     }
 
@@ -452,13 +444,13 @@ getSearchSavedForm.addEventListener('submit', async function(event)
 
     const result = await nomadSdk.getSearchSaved(
         formData.get("query"),
-        formData.get("offset"),
-        formData.get("size"),
+        getNumber(formData, "offset"),
+        getNumber(formData, "size"),
         filters,
         sortFields,
         searchResultFields,
         formData.get("similarAssetId"),
-        formData.get("minScore"),
+        getNumber(formData, "minScore"),
         formData.get("excludeTotalRecordCount") === "true",
         formData.get("filterBinder")
     );
@@ -556,6 +548,12 @@ function getElements(form)
             return [];
         }
     };
+}
+
+function getNumber(formData, key)
+{
+    const value = formData.get(key);
+    return value !== null && value !== undefined ? Number(value) : null;
 }
 
 function getSearchResultFieldsData(div) 

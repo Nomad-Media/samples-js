@@ -36,10 +36,19 @@
         <input type="text" id="assetId" required>
 
         <label for="trackingEvent">Tracking Event:</label>
-        <input type="text" id="trackingEvent" required>
+        <input type="number" id="trackingEvent" min="0" max="5" required>
 
         <label for="seconds">Seconds:</label>
-        <input type="text" id="seconds">
+        <input type="number" id="seconds" min="0">
+
+        <label for="liveChannelId">Live Channel Id:</label>
+        <input type="text" id="liveChannelId">
+
+        <label for="contentId">Content Id:</label>
+        <input type="text" id="contentId">
+
+        <label for="profileId">Profile Id:</label>
+        <input type="text" id="profileId">
 
         <br><br>
         <button type="submit">Submit</button>

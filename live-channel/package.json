@@ -1,8 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "start": "parcel public/live-channel.html --port 4200",
-    "build": "parcel build public/live-channel.html"
+    "start": "parcel public/basic-live-channel.html --port 4200",
+    "build": "parcel build public/basic-live-channel.html"
   },
   "dependencies": {
     "@nomad-media/full": "^1.1.0",

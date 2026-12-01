@@ -60,7 +60,7 @@ shareForm.addEventListener("submit", async function (event)
     event.preventDefault();
     const formData = getElements(shareForm);
     const userIds = formData.shareUserIds ? formData.shareUserIds.split(",") : [];
-    console.log(await nomadSdk.shareContentGroup(formData.shareGroupId, userIds));
+    console.log(await nomadSdk.shareContentGroupWithUsers(formData.shareGroupId, userIds));
 });
 
 stopShareForm.addEventListener("submit", async function (event)

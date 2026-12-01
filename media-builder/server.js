@@ -81,7 +81,7 @@ app.post('/create-media-builder', upload.none(), async (req, res) =>
             collections = Array.isArray(PARSED_COLLECTIONS) ? PARSED_COLLECTIONS : [PARSED_COLLECTIONS];
         }
 
-        const RELATED_CONTENT_IDS = req.body.relatedContentIds !== "" ? req.body.relatedContentIds.split(",") : null;
+        const RELATED_CONTENTS = req.body.relatedContentIds ? req.body.relatedContentIds.split(",").map(id => ({ id: id.trim() })) : null;
 
         let tags = null;
         if (req.body.createMediaBuilderTagsSelect)
@@ -114,7 +114,7 @@ app.post('/create-media-builder', upload.none(), async (req, res) =>
         }
 
         const MEDIA_BUILDER = await NomadSDK.createMediaBuilder(req.body.name, 
-            req.body.destinationFolderId, collections, RELATED_CONTENT_IDS,
+            req.body.destinationFolderId, collections, RELATED_CONTENTS,
             tags, PROPERTIES);
 
         res.status(200).json(MEDIA_BUILDER);
@@ -137,19 +137,19 @@ app.post('/create-media-builder-item', upload.none(), async (req, res) =>
         let endTimeCode = null;
         let annotationId = null;
 
-        if (req.body.sourceType === "asset")
+        if (req.body.sourceTypeSelect === "asset")
         {
             sourceAssetId = req.body.sourceAssetId;
             startTimeCode = req.body.startTimeCode !== "" ? req.body.startTimeCode : null;
             endTimeCode = req.body.endTimeCode !== "" ? req.body.endTimeCode : null;
         }
-        else if (req.body.sourceType === "annotation")
+        else if (req.body.sourceTypeSelect === "annotation")
         {
             annotationId = req.body.annotationId;
         }
 
         const MEDIA_BUILDER_ITEM = await NomadSDK.createMediaBuilderItem(req.body.id,
-            req.body.sourceAssetId, startTimeCode, endTimeCode, annotationId, RELATED_CONTENT_IDS);
+            sourceAssetId, startTimeCode, endTimeCode, annotationId, RELATED_CONTENT_IDS);
 
         res.status(200).json(MEDIA_BUILDER_ITEM);
     }
@@ -165,7 +165,7 @@ app.post('/create-media-builder-items-add-annotations', upload.none(), async (re
     try
     {
         const MEDIA_BUILDER_ITEMS = await NomadSDK.createMediaBuilderItemsAddAnnotations(
-            req.body.mediaBuilderId, req.body.sourceAssetId);
+            req.body.id, req.body.sourceAssetId);
 
         res.status(200).json(MEDIA_BUILDER_ITEMS);
     }
@@ -189,7 +189,6 @@ app.post('/create-media-builder-items-bulk', upload.none(), async (req, res) =>
         const SOURCE_ASSET_IDS = Array.isArray(req.body.sourceAssetId) ? req.body.sourceAssetId : [req.body.sourceAssetId];
         const START_TIME_CODES = Array.isArray(req.body.startTimeCode) ? req.body.startTimeCode : [req.body.startTimeCode];
         const END_TIME_CODES = Array.isArray(req.body.endTimeCode) ? req.body.endTimeCode : [req.body.endTimeCode];
-        const RELATED_CONTENTS = Array.isArray(req.body.relatedContentIds) ? req.body.relatedContentIds : [req.body.relatedContentIds];
     
         const MEDIA_BUILDER_ITEMS_INFO = [];
 
@@ -199,12 +198,11 @@ app.post('/create-media-builder-items-bulk', upload.none(), async (req, res) =>
             MEDIA_BUILDER_ITEM_INFO.sourceAssetId = SOURCE_ASSET_IDS[idx];
             MEDIA_BUILDER_ITEM_INFO.startTimeCode = START_TIME_CODES[idx] !== "" ? START_TIME_CODES[idx] : null;
             MEDIA_BUILDER_ITEM_INFO.endTimeCode = END_TIME_CODES[idx] !== "" ? END_TIME_CODES[idx] : null;
-            MEDIA_BUILDER_ITEM_INFO.relatedContentIds = RELATED_CONTENTS[idx] !== "" ? RELATED_CONTENTS[idx].split(",") : null;
 
             MEDIA_BUILDER_ITEMS_INFO.push(MEDIA_BUILDER_ITEM_INFO);
         }
 
-        const MEDIA_BUILDER_ITEMS = await NomadSDK.createMediaBuilderItemsBulk(req.body.mediaBuilderId, 
+        const MEDIA_BUILDER_ITEMS = await NomadSDK.createMediaBuilderItemsBulk(req.body.id, 
             MEDIA_BUILDER_ITEMS_INFO);
 
         res.status(200).json(MEDIA_BUILDER_ITEMS);
@@ -235,7 +233,7 @@ app.post('/delete-media-builder-item', upload.none(), async (req, res) =>
 {
     try
     {
-        await NomadSDK.deleteMediaBuilderItem(req.body.id, req.body.itemid);
+        await NomadSDK.deleteMediaBuilderItem(req.body.id, req.body.itemId);
 
         res.status(200);
     }
@@ -257,7 +255,7 @@ app.post('/duplicate-media-builder', upload.none(), async (req, res) =>
             collections = Array.isArray(PARSED_COLLECTIONS) ? PARSED_COLLECTIONS : [PARSED_COLLECTIONS];
         }
 
-        const RELATED_CONTENT_IDS = req.body.relatedContentIds !== "" ? req.body.relatedContentIds.split(",") : null;
+        const RELATED_CONTENTS = req.body.relatedContentIds ? req.body.relatedContentIds.split(",").map(id => ({ id: id.trim() })) : null;
 
         const PROPERTIES = {};
 
@@ -283,7 +281,7 @@ app.post('/duplicate-media-builder', upload.none(), async (req, res) =>
         }
 
         const MEDIA_BUILDER = await NomadSDK.duplicateMediaBuilder(req.body.id, req.body.name, 
-            req.body.destinationFolderId, collections, RELATED_CONTENT_IDS,
+            req.body.destinationFolderId, collections, RELATED_CONTENTS,
             PROPERTIES);
 
         res.status(200).json(MEDIA_BUILDER);
@@ -396,7 +394,7 @@ app.post('/update-media-builder', upload.none(), async (req, res) =>
             collections = Array.isArray(PARSED_COLLECTIONS) ? PARSED_COLLECTIONS : [PARSED_COLLECTIONS];
         }
 
-        const RELATED_CONTENT_IDS = req.body.relatedContentIds !== "" ? req.body.relatedContentIds.split(",") : null;
+        const RELATED_CONTENTS = req.body.relatedContentIds ? req.body.relatedContentIds.split(",").map(id => ({ id: id.trim() })) : null;
 
         let tags = null;
         if (req.body.updateMediaBuilderTagsSelect)
@@ -429,7 +427,7 @@ app.post('/update-media-builder', upload.none(), async (req, res) =>
         }
 
         const MEDIA_BUILDER = await NomadSDK.updateMediaBuilder(req.body.id, 
-            req.body.name, req.body.destinationFolderId, collections, RELATED_CONTENT_IDS, 
+            req.body.name, req.body.destinationFolderId, collections, RELATED_CONTENTS, 
             tags, PROPERTIES);
 
         res.status(200).json(MEDIA_BUILDER);

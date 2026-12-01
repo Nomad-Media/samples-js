@@ -42,13 +42,13 @@
         <input type="text" id="pageOffset">
 
         <label for="pageSize">Page Size:</label>
-        <input type="text" id="pageSize">
+        <input type="number" id="pageSize">
 
         <label for="searchQuery">Search Query:</label>
         <input type="text" id="searchQuery">
 
         <label for="minScore">Min Score:</label>
-        <input type="minScore" id="minScore">
+        <input type="number" id="minScore" step="any">
 
         <label for="excludeTotalRecordCount">Exclude Total Record Count:</label>
         <select id="excludeTotalRecordCount">
@@ -59,8 +59,8 @@
         <label for="similarAssetId">Similar Asset Id:</label>
         <input type="similarAssetId" id="similarAssetId">
 
-        <label for="filterBinder">Filter Binder:</label>
-        <input type="filterBinder" id="filterBinder">
+        <label for="filterBinder">Filter Binder (0 = And, 1 = Or):</label>
+        <input type="number" id="filterBinder" min="0" max="1">
 
         <h3>Filters</h3>
         <div id="filtersDiv"></div>
@@ -105,6 +105,18 @@
             <option value="True" selected>True</option>
             <option value="False">False</option>
         </select>
+
+        <label for="searchTextFields">Search Text Fields (separate by comma)</label>
+        <input type="text" id="searchTextFields">
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h1>Analyze Mapping Conflicts</h1>
+    <form id="analyzeMappingConflictsForm">
+        <label for="maxRecordsPerContentDef">Max Records Per Content Definition:</label>
+        <input type="number" id="maxRecordsPerContentDef">
 
         <br><br>
         <button type="submit">Submit</button>

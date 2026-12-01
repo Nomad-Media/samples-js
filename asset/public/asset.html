@@ -46,33 +46,52 @@
         <button type="submit">Submit</button>
     </form>
 
-    <h3>Batch Action</h3>
-    <form id="batchActionForm">
-        <label for="actionName">Action Name</label>
-        <input type="text" id="actionName" required>
+    <h3>Auto Clip Asset</h3>
+    <form id="autoClipAssetForm">
+        <label for="assetId">Asset Id</label>
+        <input type="text" id="assetId" required>
 
-        <label for="batchActionId">Batch Action Id</label>
-        <input type="text" id="batchActionId">
+        <label for="background">Background</label>
+        <select id="background">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
 
-        <label for="batchActionName">Batch Action Name</label>
-        <input type="text" id="batchActionName">
+        <label for="title">Title</label>
+        <input type="text" id="title">
 
-        <label for="contentDefinitionId">Content Definition Id</label>
-        <input type="text" id="contentDefinitionId">
+        <label for="outputFolderId">Output Folder Id</label>
+        <input type="text" id="outputFolderId">
 
-        <label for="schemaName">Schema Name</label>
-        <input type="text" id="schemaName">
+        <label for="tags">Tags</label>
+        <select id="autoClipAssetTagsSelect" multiple></select>
 
-        <label for="targetIds">Target Ids (separated by comma)</label>
-        <input type="text" id="targetIds">
+        <label for="collections">Collections</label>
+        <select id="autoClipAssetCollectionsSelect" multiple></select>
 
-        <label for="actionArguments">Action Arguments</label>
-        <div id="batchActionActionArgumentsDiv"></div>
-        <br>
-        <button type="button" id="batchActionAddActionArgumentButton">Add Action Argument</button>
+        <label for="autoClipAssetRelatedContentsContentDefinitionsSelect">Related Contents Content Definitions:</label>
+        <select id="autoClipAssetRelatedContentsContentDefinitionsSelect"></select>
 
-        <label for="resolverExcempt">Resolver Excempt</label>
-        <select id="resolverExcempt">
+        <label for="autoClipAssetRelatedContentsSelect">Related Contents:</label>
+        <select id="autoClipAssetRelatedContentsSelect" multiple></select>
+
+        <label for="internalMasterManifestUrl">Internal Master Manifest Url</label>
+        <input type="text" id="internalMasterManifestUrl">
+
+        <label for="similarityThresholdOverride">Similarity Threshold Override</label>
+        <input type="number" id="similarityThresholdOverride" step="any">
+
+        <label for="fullScan">Full Scan</label>
+        <select id="fullScan">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <label for="submitClipJob">Submit Clip Job</label>
+        <select id="submitClipJob">
+            <option value=""></option>
             <option value="True">True</option>
             <option value="False">False</option>
         </select>
@@ -107,9 +126,9 @@
         <input type="text" id="destinationFolderId" required>
 
         <label for="videoBitrate">Video Bitrate</label>
-        <input type="text" id="videoBitrate">
+        <input type="number" id="videoBitrate">
 
-        <label for="audioTracks">Audio Tracks</label>
+        <label for="audioTracks">Audio Track Ids (separated by comma)</label>
         <input type="text" id="audioTracks">
 
         <br><br>
@@ -146,10 +165,17 @@
         <select id="clipAssetRelatedContentsSelect" multiple></select>
 
         <label for="videoBitrate">Video Bitrate</label>
-        <input type="text" id="videoBitrate">
+        <input type="number" id="videoBitrate">
 
-        <label for="audioTracks">Audio Tracks</label>
+        <label for="audioTracks">Audio Track Ids (separated by comma)</label>
         <input type="text" id="audioTracks">
+
+        <label for="useHlsSegmentBasedClipping">Use HLS Segment Based Clipping</label>
+        <select id="useHlsSegmentBasedClipping">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -157,8 +183,11 @@
 
     <h3>Copy Asset</h3>
     <form id="copyAssetForm">
-        <label for="assetId">Asset Id</label>
-        <input type="text" id="assetId" required>
+        <label for="assetIds">Asset Ids (separated by comma)</label>
+        <input type="text" id="assetIds" required>
+
+        <label for="destinationFolderId">Destination Folder Id</label>
+        <input type="text" id="destinationFolderId" required>
 
         <label for="batchActionId">Batch Action Id</label>
         <input type="text" id="batchActionId">
@@ -172,19 +201,14 @@
         <label for="schemaName">Schema Name</label>
         <input type="text" id="schemaName">
 
-        <label for="targetIds">Target Ids (separated by comma)</label>
-        <input type="text" id="targetIds">
-
-        <label for="actionArguments">Action Arguments</label>
-        <div id="copyAssetActionArgumentsDiv"></div>
-        <br>
-        <button type="button" id="copyAssetAddActionArgumentButton">Add Action Argument</button>
-
         <label for="resolverExcempt">Resolver Excempt</label>
         <select id="resolverExcempt">
             <option value="True">True</option>
             <option value="False">False</option>
         </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
     </form>
 
     <h3>Create Annotation</h3>
@@ -198,17 +222,14 @@
         <label for="endTimeCode">End Time Code</label>
         <input type="text" id="endTimeCode">
 
-        <label for="createAnnotationCountrySelect">Country</label>
-        <select id="createAnnotationCountrySelect"></select>
+        <label for="title">Title</label>
+        <input type="text" id="title">
+
+        <label for="summary">Summary</label>
+        <input type="text" id="summary">
 
         <label for="description">Description</label>
-        <input type="text" id="description" required>
-
-        <label for="firstKeyword">First Keyword</label>
-        <input type="text" id="firstKeyword" required>
-
-        <label for="secondKeyword">Second Keyword</label>
-        <input type="text" id="secondKeyword" required>
+        <input type="text" id="description">
 
         <label for="contentId">Content Id</label>
         <input type="text" id="contentId">
@@ -459,8 +480,8 @@
 
     <h3>Get User Upload Parts</h3>
     <form id="getUserUploadPartsForm">
-        <label for="assetId">Asset Id</label>
-        <input type="text" id="assetId" required>
+        <label for="uploadId">Upload Id</label>
+        <input type="text" id="uploadId" required>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -509,6 +530,9 @@
         <label for="profile">Profile</label>
         <input type="text" id="profile">
 
+        <label for="sourceAssetIds">Source Asset Ids (separated by comma)</label>
+        <input type="text" id="sourceAssetIds">
+
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -517,6 +541,12 @@
     <form id="moveAssetForm">
         <label for="assetId">Asset Id</label>
         <input type="text" id="assetId" required>
+
+        <label for="destinationFolderId">Destination Folder Id</label>
+        <input type="text" id="destinationFolderId" required>
+
+        <label for="name">Name</label>
+        <input type="text" id="name">
 
         <label for="batchActionId">Batch Action Id</label>
         <input type="text" id="batchActionId">
@@ -529,14 +559,6 @@
 
         <label for="schemaName">Schema Name</label>
         <input type="text" id="schemaName">
-
-        <label for="targetIds">Target Ids (separated by comma)</label>
-        <input type="text" id="targetIds">
-
-        <label for="actionArguments">Action Arguments</label>
-        <div id="moveAssetActionArgumentsDiv"></div>
-        <br>
-        <button type="button" id="moveAssetAddActionArgumentButton">Add Action Argument</button>
 
         <label for="resolverExcempt">Resolver Excempt</label>
         <select id="resolverExcempt">
@@ -556,9 +578,9 @@
         <label for="trackingEvent">Tracking Event</label>
         <select id="trackingEvent">
             <option value="Progress">Progress</option>
-            <option value="FirstQuarter">FirstQuarter</option>
+            <option value="FirstQuartile">FirstQuartile</option>
             <option value="Midpoint">Midpoint</option>
-            <option value="ThirdQuarter">ThirdQuarter</option>
+            <option value="ThirdQuartile">ThirdQuartile</option>
             <option value="Complete">Complete</option>
             <option value="Hide">Hide</option>
             <option value="LiveStream">LiveStream</option>
@@ -572,6 +594,9 @@
 
         <label for="second">Second</label>
         <input type="number" id="second">
+
+        <label for="profileId">Profile Id</label>
+        <input type="text" id="profileId">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -661,8 +686,8 @@
         <label for="storageEventName">Storage Event Name</label>
         <input type="text" id="storageEventName">
 
-        <label for="cratedDate">Created Date</label>
-        <input type="datetime-local" id="cratedDate">
+        <label for="createdDate">Created Date</label>
+        <input type="datetime-local" id="createdDate">
 
         <label for="storageSourceIpAddress">Storage Source Ip Address</label>
         <input type="text" id="storageSourceIpAddress">
@@ -673,11 +698,16 @@
             <option value="False">False</option>
         </select>
 
-        <label for="deleteMissingAssets">Delete Missing Assets</label>
-        <select id="deleteMissingAssets">
+        <label for="deleteMissingAsset">Delete Missing Asset</label>
+        <select id="deleteMissingAsset">
             <option value="True">True</option>
             <option value="False">False</option>
         </select>
+
+        <label for="customAttributes">Custom Attributes</label>
+        <div id="registerAssetCustomAttributesDiv"></div>
+        <br>
+        <button type="button" id="registerAssetAddCustomAttributeButton">Add Custom Attribute</button>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -742,7 +772,7 @@
         <input type="text" id="transcriptionId" required>
 
         <label for="transcript">Transcript</label>
-        <div id="transcriptAssetDiv"></div>
+        <div id="transcribeAssetDiv"></div>
         <br>
         <button type="button" id="transcribeAssetAddTranscriptButton">Add Transcript</button>
 
@@ -764,17 +794,14 @@
         <label for="endTimeCode">End Time Code (hh:mm:ss;ff)</label>
         <input type="text" id="endTimeCode">
 
-        <label for="updateAnnotationCountrySelect">Country</label>
-        <select id="updateAnnotationCountrySelect"></select>
+        <label for="title">Title</label>
+        <input type="text" id="title">
+
+        <label for="summary">Summary</label>
+        <input type="text" id="summary">
 
         <label for="description">Description</label>
         <input type="text" id="description">
-
-        <label for="firstKeyword">First Keyword</label>
-        <input type="text" id="firstKeyword">
-
-        <label for="secondKeyword">Second Keyword</label>
-        <input type="text" id="secondKeyword">
 
         <label for="contentId">Content Id</label>
         <input type="text" id="contentId">
@@ -807,6 +834,20 @@
         <div id="updateAssetCustomPropertiesDiv"></div>
         <br>
         <button type="button" id="updateAssetAddCustomPropertyButton">Add Custom Property</button>
+
+        <label for="availableStartDateSpecified">Available Start Date Specified</label>
+        <select id="availableStartDateSpecified">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <label for="availableEndDateSpecified">Available End Date Specified</label>
+        <select id="availableEndDateSpecified">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -861,6 +902,13 @@
 
         <label for="securityUsers">Security Users</label>
         <select id="updateAssetSecuritySecurityUsersSelect" multiple></select>
+
+        <label for="clearPublicExpirationDate">Clear Public Expiration Date</label>
+        <select id="clearPublicExpirationDate">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
 
         <br><br>
         <button type="submit">Submit</button>

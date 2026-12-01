@@ -33,17 +33,24 @@
     <h1>User Session</h1>
     <h3>Get User Session</h3>
     <form id="getUserSessionForm">
+        <label for="userSessionId">User Session Id:</label>
+        <input type="text" id="userSessionId">
+
+        <br><br>
         <button type="submit">Submit</button>
     </form>
 
     <h3>Change Session Status</h3>
     <form id="changeSessionStatusForm">
+        <label for="userSessionId">User Session Id:</label>
+        <input type="text" id="userSessionId">
+
         <label for="changeSessionStatus">Session Status:</label>
         <select id="changeSessionStatus" required>
             <option value="Normal">Normal</option>
             <option value="ChatDisabled">Chat Disabled</option>
             <option value="SessionReplaced">Session Replaced</option>
-            <option value="Deactive">Deactive</option>
+            <option value="Deactivated">Deactivated</option>
             <option value="SharedAccess">Shared Access</option>
             <option value="PendingInvite">Pending Invite</option>
             <option value="Expired">Expired</option>

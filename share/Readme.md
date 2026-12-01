@@ -66,7 +66,7 @@ To expire a share, enter the id of the share and click `Submit`.
 
 ## Share Notification
 
-To get the notifications for a sahre, enter the id of the share and the id(s) of the nomad users and/or external users and click `Submit`.
+To get the notifications for a sahre, enter the id of the share and the id(s) of the nomad users and/or the email(s) of external users and click `Submit`.
 
 ![](images/share-notification.png)
 

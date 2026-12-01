@@ -33,7 +33,51 @@
     <h1>Account Authentication</h1>
     <h3>Login</h3>
     <form id="loginForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" required>
+
+        <label for="apiKey">API Key:</label>
+        <input type="text" id="apiKey" required>
+
+        <h3>SSO Login</h3>
+
+        <label for="ssoProvider">SSO Provider:</label>
+        <input type="text" id="ssoProvider">
+
+        <label for="ssoCode">SSO Code:</label>
+        <input type="text" id="ssoCode">
+
+        <label for="ssoState">SSO State:</label>
+        <input type="text" id="ssoState">
+
+        <label for="ssoRedirectUri">SSO Redirect URI:</label>
+        <input type="text" id="ssoRedirectUri">
+    
         <button type="submit">Login</button>
+    </form>
+
+    <h3>Authenticate With SSO</h3>
+    <form id="authenticateWithSSOForm">
+        <label for="ssoProvider">SSO Provider:</label>
+        <input type="text" id="ssoProvider">
+
+        <label for="ssoCode">SSO Code:</label>
+        <input type="text" id="ssoCode">
+
+        <label for="ssoState">SSO State:</label>
+        <input type="text" id="ssoState">
+
+        <label for="ssoSessionState">SSO Session State:</label>
+        <input type="text" id="ssoSessionState">
+
+        <label for="ssoRedirectUrl">SSO Redirect URL:</label>
+        <input type="text" id="ssoRedirectUrl">
+
+        <br><br>
+        <button type="submit">Authenticate With SSO</button>
     </form>
 
     <h3>Refresh Token</h3>

@@ -45,9 +45,10 @@
 
         <label for="uploadOverwriteOption">Upload Overwrite Option:</label>
         <select id="uploadOverwriteOption" required>
-            <option value="cancel">cancel</option>
-            <option value="continue">continue</option>
-            <option value="replace" selected>replace</option>
+            <option value="Cancel">Cancel</option>
+            <option value="Continue">Continue</option>
+            <option value="Replace" selected>Replace</option>
+            <option value="AssetReplace">AssetReplace</option>
         </select>
 
         <label for="file">File:</label>
@@ -60,7 +61,24 @@
         <input type="text" id="languageId">
 
         <label for="uploadReplaceOptions">Upload Overwrite Replacement Options</label>
-        <input type="text" id="uploadReplaceOptions" placeholder="Comma Separated (e.g one,two)">
+        <input type="text" id="uploadReplaceOptions" placeholder="Comma Separated (e.g. ReplaceDisplayName,RecreateThumbnail)">
+
+        <label for="maxWorkers">Max Workers:</label>
+        <input type="number" id="maxWorkers">
+
+        <label for="partConfirmation">Part Confirmation:</label>
+        <select id="partConfirmation">
+            <option value=""></option>
+            <option value="per_part">per_part</option>
+            <option value="at_end">at_end</option>
+        </select>
+
+        <label for="reportProgress">Report Progress:</label>
+        <select id="reportProgress">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -79,19 +97,43 @@
 
         <label for="uploadOverwriteOption">Upload Overwrite Option:</label>
         <select id="uploadOverwriteOption" required>
-            <option value="cancel">cancel</option>
-            <option value="continue">continue</option>
-            <option value="replace" selected>replace</option>
+            <option value="Cancel">Cancel</option>
+            <option value="Continue">Continue</option>
+            <option value="Replace" selected>Replace</option>
+            <option value="AssetReplace">AssetReplace</option>
         </select>
 
         <label for="file">File:</label>
         <input type="file" id="file">
 
-        <label for="parentId">Parent Id:</label>
-        <input type="text" id="parentId">
-
         <label for="languageId">Language Id:</label>
         <input type="text" id="languageId">
+
+        <label for="maxWorkers">Max Workers:</label>
+        <input type="number" id="maxWorkers">
+
+        <label for="partConfirmation">Part Confirmation:</label>
+        <select id="partConfirmation">
+            <option value=""></option>
+            <option value="per_part">per_part</option>
+            <option value="at_end">at_end</option>
+        </select>
+
+        <label for="reportProgress">Report Progress:</label>
+        <select id="reportProgress">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Reap Stale Uploads</h3>
+    <form id="reapStaleUploadsForm">
+        <label for="lookBackDays">Look Back Days:</label>
+        <input type="number" id="lookBackDays">
 
         <br><br>
         <button type="submit">Submit</button>

@@ -159,6 +159,27 @@
         <button type="submit">Submit</button>
     </form>
 
+    <h3>Bulk Update</h3>
+    <form id="bulkUpdateMetadataForm">
+        <label for="bulkUpdateContentIds">Content Ids (separated by comma):</label>
+        <input type="text" id="bulkUpdateContentIds" required>
+
+        <label for="bulkUpdateCollectionIds">Collection Ids (separated by comma):</label>
+        <input type="text" id="bulkUpdateCollectionIds">
+
+        <label for="bulkUpdateRelatedContentIds">Related Content Ids (separated by comma):</label>
+        <input type="text" id="bulkUpdateRelatedContentIds">
+
+        <label for="bulkUpdateTagIds">Tag Ids (separated by comma):</label>
+        <input type="text" id="bulkUpdateTagIds">
+
+        <label for="bulkUpdateSchemaName">Schema Name:</label>
+        <input type="text" id="bulkUpdateSchemaName">
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
     <h3>Add Custom Properties</h3>
     <form id="addCustomProperties">
         <label for="addCustomPropertiesAssetId">Asset Id:</label>
@@ -168,17 +189,17 @@
         <input type="text" id="name">
 
         <label for="addCustomPropertiesDate">Display Date:</label>
-        <input type="date" id="date">
+        <input type="datetime-local" id="date">
 
         <div id="addCustomPropertiesDiv"></div>
         <br><br>
         <button type="button" id="addCustomPropertiesButton">Add Custom Property</button>
 
         <label for="addCustomPropertiesAvailableStartDate">Available Start Date:</label>
-        <input type="date" id="availableStartDate">
+        <input type="datetime-local" id="availableStartDate">
 
         <label for="addCustomPropertiesAvailableEndDate">Available End Date:</label>
-        <input type="date" id="availableEndDate">
+        <input type="datetime-local" id="availableEndDate">
 
         <br><br>
         <button type="submit">Submit</button>

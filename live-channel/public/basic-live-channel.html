@@ -99,12 +99,15 @@
             <input type="text" id="createChannelUrl">
         </div>
 
+        <label for="createChannelExternalOutputProfiles">External Output Profile Ids (separated by comma):</label>
+        <input type="text" id="createChannelExternalOutputProfiles">
+
         
         <label for="createSecurityGroups">Security Groups:</label>
         <select id="createSecurityGroups" multiple>
             <option value="Content Manager">Content Manager</option>
             <option value="Everyone">Everyone</option>
-            <option value="Guests">Guests</option>
+            <option value="Guest">Guest</option>
         </select>
 
         <script>
@@ -168,11 +171,14 @@
             <input type="text" id="updateChannelUrl">
         </div>
 
+        <label for="updateChannelExternalOutputProfiles">External Output Profile Ids (separated by comma):</label>
+        <input type="text" id="updateChannelExternalOutputProfiles">
+
         <label for="updateSecurityGroups">Security Groups:</label>
         <select id="updateSecurityGroups" multiple>
             <option value="Content Manager">Content Manager</option>
             <option value="Everyone">Everyone</option>
-            <option value="Guests">Guests</option>
+            <option value="Guest">Guest</option>
         </select>
 
         <script>
@@ -217,9 +223,14 @@
         <label for="videoBitrate">Video Bitrate:</label>
         <input type="number" id="videoBitrate">
 
-        <label for="audioTracks">Audio Tracks:</label>
-        <select id="audioTracks" multiple></select>
-        <script>$(document).ready(function() {$('#audioTracks').select2();});</script>
+        <label for="audioTracks">Audio Track Ids (separated by comma):</label>
+        <input type="text" id="audioTracks">
+
+        <label for="useHlsSegmentBasedClipping">Use HLS Segment Based Clipping:</label>
+        <select id="useHlsSegmentBasedClipping">
+            <option value="false">false</option>
+            <option value="true">true</option>
+        </select>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -243,6 +254,42 @@
     <form id="startOutputTrackingForm">
         <label for="channelId">Channel Id:</label>
         <input type="text" id="channelId" required>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Record Live Channel From HLS Artifacts</h3>
+    <form id="recordLiveChannelFromHlsArtifactsForm">
+        <label for="recordChannelId">Channel Id:</label>
+        <input type="text" id="recordChannelId" required>
+
+        <label for="recordingBaseFileName">Recording Base File Name:</label>
+        <input type="text" id="recordingBaseFileName" required>
+
+        <label for="recordFolderAssetId">Folder Asset Id:</label>
+        <input type="text" id="recordFolderAssetId" required>
+
+        <label for="recordingStartDateTime">Recording Start Date Time (UTC, ISO 8601):</label>
+        <input type="text" id="recordingStartDateTime" required>
+
+        <label for="recordingDurationSeconds">Recording Duration Seconds:</label>
+        <input type="number" id="recordingDurationSeconds" required>
+
+        <label for="runInBackground">Run In Background:</label>
+        <select id="runInBackground">
+            <option value="false">false</option>
+            <option value="true">true</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Get Live Channel Participant Token</h3>
+    <form id="getLiveChannelParticipantTokenForm">
+        <label for="participantTokenChannelId">Channel Id:</label>
+        <input type="text" id="participantTokenChannelId" required>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -325,9 +372,6 @@
         <label for="durationTimeCode">Duration Time Code:</label>
         <input type="text" id="durationTimeCode">
 
-        <label for="previousId">Previous Id:</label>
-        <input type="text" id="previousId">
-
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -387,11 +431,11 @@
         <label for="createInputVideoAssetId">Video Asset Id:</label>
         <input type="text" id="createInputVideoAssetId">
 
-        <div id="createInputSourcesDiv" hidden>
-            <label for="createInputSources">Add Sources:</label>
-            <button type="button" id="createInputAddSourcesButton">Add Source</button>
-        </div>
+        <label for="createInputDestinations">Destinations (JSON):</label>
+        <input type="text" id="createInputDestinations">
 
+        <label for="createInputSources">Sources (JSON):</label>
+        <input type="text" id="createInputSources">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -428,10 +472,11 @@
         <label for="updateInputVideoAssetId">Video Asset Id:</label>
         <input type="text" id="updateInputVideoAssetId">
 
-        <div id="updateInputSourcesDiv" hidden>
-            <label for="updateInputSources">Add Sources:</label>
-            <button type="button" id="updateInputAddSourcesButton">Add Source</button>
-        </div>
+        <label for="updateInputDestinations">Destinations (JSON):</label>
+        <input type="text" id="updateInputDestinations">
+
+        <label for="updateInputSources">Sources (JSON):</label>
+        <input type="text" id="updateInputSources">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -499,9 +544,6 @@
         <label for="fixedOnAirTimeUTC">Fixed On Air Time UTC:</label>
         <input type="text" id="fixedOnAirTimeUTC">
 
-        <label for="previousId">Previous Id:</label>
-        <input type="text" id="previousId">
-
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -523,6 +565,12 @@
         <label for="startChannelId">Channel Id:</label>
         <input type="text" id="startChannelId" required>
 
+        <label for="waitForStart">Wait For Start:</label>
+        <select id="waitForStart">
+            <option value="false">false</option>
+            <option value="true">true</option>
+        </select>
+
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -531,6 +579,12 @@
     <form id="stopChannelForm">
         <label for="stopChannelId">Channel Id:</label>
         <input type="text" id="stopChannelId" required>
+
+        <label for="waitForStop">Wait For Stop:</label>
+        <select id="waitForStop">
+            <option value="false">false</option>
+            <option value="true">true</option>
+        </select>
 
         <br><br>
         <button type="submit">Submit</button>
@@ -638,9 +692,9 @@
     </form>
 
     <h3>Update Live Output Profile</h3>
-    <form id="updateLiveOutputForm">
+    <form id="updateOutputForm">
         <label for="id">Live Output Profile Id:</label>
-        <input type="text" id="Id" required>
+        <input type="text" id="id" required>
 
         <label for="name">Name:</label>
         <input type="text" id="name">
@@ -658,11 +712,11 @@
         <label for="audioBitrate">Audio Bitrate:</label>
         <input type="text" id="audioBitrate">
 
-        <label for="StreamKey">Output Stream Key:</label>
-        <input type="text" id="StreamKey">
+        <label for="outputStreamKey">Output Stream Key:</label>
+        <input type="text" id="outputStreamKey">
 
-        <label for="Url">Output URL:</label>
-        <input type="text" id="Url">
+        <label for="outputUrl">Output URL:</label>
+        <input type="text" id="outputUrl">
 
         <label for="secondaryOutputKey">Secondary Output Key:</label>
         <input type="text" id="secondaryOutputKey">
@@ -910,8 +964,8 @@
         <label for="completeSegmentChannelId">Channel Id:</label>
         <input type="text" id="completeSegmentChannelId" required>
 
-        <label for="completeSegmentrelatedContentIds">Related Content Ids (separated by comma):</label>
-        <input type="text" id="completeSegmentrelatedContentIds">
+        <label for="completeSegmentRelatedContentIds">Related Content Ids (separated by comma):</label>
+        <input type="text" id="completeSegmentRelatedContentIds">
 
         <label for="completeSegmentTagIds">Tag Ids (separated by comma):</label>
         <input type="text" id="completeSegmentTagIds">

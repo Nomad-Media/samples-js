@@ -40,6 +40,7 @@ const createIntelligentPlaylistSearchFilterTypeSelect = document.getElementById(
 const createIntelligentPlaylistTagsSelect = document.getElementById("createIntelligentPlaylistTagsSelect");
 const createIntelligentScheduleTimeZoneSelect = document.getElementById("createIntelligentScheduleTimeZoneSelect");
 const createPlaylistLoopPlaylistSelect = document.getElementById("createPlaylistLoopPlaylistSelect");
+const createPlaylistTimeZoneSelect = document.getElementById("createPlaylistTimeZoneSelect");
 const createScheduleItemAssetDays = document.getElementById("createScheduleItemAssetDays");
 const createScheduleItemLiveChannelDays = document.getElementById("createScheduleItemLiveChannelDays");
 const createScheduleItemLiveChannelsSelect = document.getElementById("createScheduleItemLiveChannelsSelect");
@@ -58,6 +59,7 @@ const updateIntelligentPlaylistSearchFilterTypeSelect = document.getElementById(
 const updateIntelligentPlaylistTagsSelect = document.getElementById("updateIntelligentPlaylistTagsSelect");
 const updateIntelligentScheduleTimeZoneSelect = document.getElementById("updateIntelligentScheduleTimeZoneSelect");
 const updatePlaylistLoopPlaylistSelect = document.getElementById("updatePlaylistLoopPlaylistSelect");
+const updatePlaylistTimeZoneSelect = document.getElementById("updatePlaylistTimeZoneSelect");
 const updateScheduleItemAssetDays = document.getElementById("updateScheduleItemAssetDays");
 const updateScheduleItemLiveChannelDays = document.getElementById("updateScheduleItemLiveChannelDays");
 const updateScheduleItemLiveChannelsSelect = document.getElementById("updateScheduleItemLiveChannelsSelect");
@@ -87,7 +89,7 @@ createIntelligentPlaylistSearchFilterTypeSelect.addEventListener("change", async
 {
     event.preventDefault();
 
-    createIntelligentPlaylistSearchFilterTypeDiv.hidden = (createIntelligentPlaylistSearchFilterTypeSelect.value !== "2")
+    createIntelligentPlaylistSearchFilterTypeDiv.hidden = (createIntelligentPlaylistSearchFilterTypeSelect.value !== "RandomWithinDateRange")
 });
 
 createPlaylistLoopPlaylistSelect.addEventListener("change", async function (event)
@@ -103,7 +105,7 @@ createScheduleItemSearchFilterTypeSelect.addEventListener("change", async functi
 
     createScheduleItemSearchFilterSearchFilterTypeDiv.hidden = false;
 
-    createScheduleItemSearchFilterSearchFilterTypeDiv.hidden = (createScheduleItemSearchFilterTypeSelect.value !== "2")
+    createScheduleItemSearchFilterSearchFilterTypeDiv.hidden = (createScheduleItemSearchFilterTypeSelect.value !== "RandomWithinDateRange")
 });
 
 updateIntelligentPlaylistSearchFilterTypeSelect.addEventListener("change", async function (event)
@@ -112,7 +114,7 @@ updateIntelligentPlaylistSearchFilterTypeSelect.addEventListener("change", async
 
     updateIntelligentPlaylistSearchFilterTypeDiv.hidden = false;
 
-    updateIntelligentPlaylistSearchFilterTypeDiv.hidden = (updateIntelligentPlaylistSearchFilterTypeSelect.value !== "2")
+    updateIntelligentPlaylistSearchFilterTypeDiv.hidden = (updateIntelligentPlaylistSearchFilterTypeSelect.value !== "RandomWithinDateRange")
 });
 
 updatePlaylistLoopPlaylistSelect.addEventListener("change", async function (event)
@@ -128,7 +130,7 @@ updateScheduleItemSearchFilterTypeSelect.addEventListener("change", async functi
 
     updateScheduleItemSearchFilterSearchFilterTypeDiv.hidden = false;
 
-    updateScheduleItemSearchFilterSearchFilterTypeDiv.hidden = (updateScheduleItemSearchFilterTypeSelect.value !== "2")
+    updateScheduleItemSearchFilterSearchFilterTypeDiv.hidden = (updateScheduleItemSearchFilterTypeSelect.value !== "RandomWithinDateRange")
 });
 
 getCollections();
@@ -337,9 +339,13 @@ async function getTimeZones()
         option.textContent = timeZone.title;
         createIntelligentScheduleTimeZoneSelect.appendChild(option);
         updateIntelligentScheduleTimeZoneSelect.appendChild(option.cloneNode(true));
+        createPlaylistTimeZoneSelect.appendChild(option.cloneNode(true));
+        updatePlaylistTimeZoneSelect.appendChild(option.cloneNode(true));
     }
     $(createIntelligentScheduleTimeZoneSelect).select2();
     $(updateIntelligentScheduleTimeZoneSelect).select2();
+    $(createPlaylistTimeZoneSelect).select2();
+    $(updatePlaylistTimeZoneSelect).select2();
 }
 
 async function getGroups(contentDefinitionId)
@@ -390,7 +396,7 @@ createIntelligentPlaylistForm.addEventListener("submit", async function (event)
         const parsed = JSON.parse(formData.createIntelligentPlaylistRelatedContentsSelect);
         relatedContents = Array.isArray(parsed) ? parsed : [parsed];
         relatedContents.forEach(item => {
-            item["type"] = formData.createIntelligentPlaylistRelatedContentsContentDefinitionsSelect;
+            item["type"] = JSON.parse(formData.createIntelligentPlaylistRelatedContentsContentDefinitionsSelect).id;
         });
     }
 
@@ -406,12 +412,12 @@ createIntelligentPlaylistForm.addEventListener("submit", async function (event)
     const result = await nomadSdk.createIntelligentPlaylist(
         collections,
         formData.endSearchDate,
-        formData.endSearchDurationInMinutes,
+        toInteger(formData.endSearchDurationInMinutes),
         formData.name,
         relatedContents,
         formData.searchDate,
-        formData.searchDurationInMinutes,
-        formData.createIntelligentPlaylistSearchFilterTypeSelect,
+        toInteger(formData.searchDurationInMinutes),
+        createIntelligentPlaylistSearchFilterTypeSelect.value,
         tags,
         thumbnailAsset
     );
@@ -427,11 +433,22 @@ createIntelligentScheduleForm.addEventListener("submit", async function (event)
     const defaultVideoAsset = formData.defaultVideoAssetId ? { id: formData.defaultVideoAssetId } : null;
     const thumbnailAsset = formData.thumbnailAssetId ? { id: formData.thumbnailAssetId } : null;
 
+    const timeZoneId = formData.createIntelligentScheduleTimeZoneSelect
+        ? JSON.parse(formData.createIntelligentScheduleTimeZoneSelect).id
+        : null;
+    const loopPlaylist = formData.createIntelligentScheduleLoopPlaylistSelect
+        ? formData.createIntelligentScheduleLoopPlaylistSelect === "True"
+        : null;
+    const properties = formData.properties ? JSON.parse(formData.properties) : null;
+
     const result = await nomadSdk.createIntelligentSchedule(
         defaultVideoAsset,
         formData.name,
         thumbnailAsset,
-        formData.createIntelligentScheduleTimeZoneSelect
+        timeZoneId,
+        formData.routeName,
+        loopPlaylist,
+        properties
     );
     console.log(result);
 });
@@ -448,11 +465,19 @@ createPlaylistForm.addEventListener("submit", async function (event)
     );
     const thumbnailAsset = formData.thumbnailAssetId ? { id: formData.thumbnailAssetId } : null;
 
+    const timeZoneId = formData.createPlaylistTimeZoneSelect
+        ? JSON.parse(formData.createPlaylistTimeZoneSelect).id
+        : null;
+    const properties = formData.properties ? JSON.parse(formData.properties) : null;
+
     const result = await nomadSdk.createPlaylist(
         formData.name,
         thumbnailAsset,
         formData.createPlaylistLoopPlaylistSelect === "True",
-        defaultVideoAsset
+        defaultVideoAsset,
+        formData.routeName,
+        timeZoneId,
+        properties
     );
     console.log(result);
 });
@@ -549,7 +574,7 @@ createScheduleItemSearchFilterForm.addEventListener("submit", async function (ev
         const parsed = JSON.parse(formData.createScheduleItemSearchFilterRelatedContentsSelect);
         relatedContents = Array.isArray(parsed) ? parsed : [parsed];
         relatedContents.forEach(item => {
-            item["type"] = formData.createScheduleItemSearchFilterRelatedContentsContentDefinitionsSelect;
+            item["type"] = JSON.parse(formData.createScheduleItemSearchFilterRelatedContentsContentDefinitionsSelect).id;
         });
     }
 
@@ -566,13 +591,13 @@ createScheduleItemSearchFilterForm.addEventListener("submit", async function (ev
         days,
         formData.durationTimeCode,
         formData.endSearchDate,
-        formData.endSearchDurationInMinutes,
+        toInteger(formData.endSearchDurationInMinutes),
         formData.endTimeCode,
         formData.previousItem,
         relatedContents,
         formData.searchDate,
-        formData.searchDurationInMinutes,
-        formData.createScheduleItemSearchFilterTypeSelect,
+        toInteger(formData.searchDurationInMinutes),
+        createScheduleItemSearchFilterTypeSelect.value,
         tags,
         formData.timeCode
     );
@@ -728,7 +753,8 @@ publishIntelligentScheduleForm.addEventListener("submit", async function (event)
 
     const result = await nomadSdk.publishIntelligentSchedule(
         formData.scheduleId,
-        formData.numberOfLockedDays
+        toInteger(formData.numberOfLockedDays),
+        formData.background === "True"
     );
     console.log(result);
 });
@@ -741,7 +767,8 @@ startScheduleForm.addEventListener("submit", async function (event)
 
     const result = await nomadSdk.startSchedule(
         formData.scheduleId,
-        formData.skipCleanupOnFailure === "True"
+        formData.skipCleanupOnFailure === "True",
+        formData.background === "True"
     );
     console.log(result);
 });
@@ -754,7 +781,8 @@ stopScheduleForm.addEventListener("submit", async function (event)
 
     const result = await nomadSdk.stopSchedule(
         formData.scheduleId,
-        formData.forceStop === "True"
+        formData.forceStop === "True",
+        formData.background === "True"
     );
     console.log(result);
 });
@@ -778,7 +806,7 @@ updateIntelligentPlaylistForm.addEventListener("submit", async function (event)
         const parsed = JSON.parse(formData.updateIntelligentPlaylistRelatedContentsSelect);
         relatedContents = Array.isArray(parsed) ? parsed : [parsed];
         relatedContents.forEach(item => {
-            item["type"] = formData.updateIntelligentPlaylistRelatedContentsContentDefinitionsSelect;
+            item["type"] = JSON.parse(formData.updateIntelligentPlaylistRelatedContentsContentDefinitionsSelect).id;
         });
     }
 
@@ -795,12 +823,12 @@ updateIntelligentPlaylistForm.addEventListener("submit", async function (event)
         formData.scheduleId,
         collections,
         formData.endSearchDate,
-        formData.endSearchDurationInMinutes,
+        toInteger(formData.endSearchDurationInMinutes),
         formData.name,
         relatedContents,
         formData.searchDate,
-        formData.searchDurationInMinutes,
-        formData.updateIntelligentPlaylistSearchFilterTypeSelect,
+        toInteger(formData.searchDurationInMinutes),
+        updateIntelligentPlaylistSearchFilterTypeSelect.value,
         tags,
         thumbnailAsset
     );
@@ -822,6 +850,8 @@ updateIntelligentScheduleForm.addEventListener("submit", async function (event)
         formData.name,
         thumbnailAsset,
         formData.updateIntelligentScheduleTimeZoneSelect
+            ? JSON.parse(formData.updateIntelligentScheduleTimeZoneSelect).id
+            : null
     );
     console.log(result)
 });
@@ -837,12 +867,20 @@ updatePlaylistForm.addEventListener("submit", async function (event)
         : null;
     const thumbnailAsset = formData.thumbnailAssetId ? { id: formData.thumbnailAssetId } : null;
 
+    const timeZoneId = formData.updatePlaylistTimeZoneSelect
+        ? JSON.parse(formData.updatePlaylistTimeZoneSelect).id
+        : undefined;
+    const properties = formData.properties ? JSON.parse(formData.properties) : undefined;
+
     const result = await nomadSdk.updatePlaylist(
         formData.scheduleId,
         defaultVideoAsset,
         formData.updatePlaylistLoopPlaylistSelect === "True",
         formData.name,
-        thumbnailAsset
+        thumbnailAsset,
+        formData.routeName,
+        timeZoneId,
+        properties
     );
     console.log(result);
 });
@@ -939,7 +977,7 @@ updateScheduleItemSearchFilterForm.addEventListener("submit", async function (ev
         const parsed = JSON.parse(formData.updateScheduleItemSearchFilterRelatedContentsSelect);
         relatedContents = Array.isArray(parsed) ? parsed : [parsed];
         relatedContents.forEach(item => {
-            item["type"] = formData.updateScheduleItemSearchFilterRelatedContentsContentDefinitionsSelect;
+            item["type"] = JSON.parse(formData.updateScheduleItemSearchFilterRelatedContentsContentDefinitionsSelect).id;
         });
     }
 
@@ -957,12 +995,13 @@ updateScheduleItemSearchFilterForm.addEventListener("submit", async function (ev
         days,
         formData.durationTimeCode,
         formData.endSearchDate,
-        formData.endSearchDurationInMinutes,
+        toInteger(formData.endSearchDurationInMinutes),
         formData.endTimeCode,
+        formData.previousItem,
         relatedContents,
         formData.searchDate,
-        formData.searchDurationInMinutes,
-        formData.updateScheduleItemSearchFilterTypeSelect,
+        toInteger(formData.searchDurationInMinutes),
+        updateScheduleItemSearchFilterTypeSelect.value,
         tags,
         formData.timeCode
     );
@@ -1008,8 +1047,15 @@ function getElements(form)
             {
                 if (element.selected)
                 {
-                    const value = element.value !== "" ? element.value : null;
-                    formData[input.id || input.name] = value;
+                    if (element.value.trim().toLowerCase() === element.label.trim().toLowerCase())
+                    {
+                        const value = element.value !== "" ? element.value : null;
+                        formData[input.id || input.name] = value;
+                    }
+                    else
+                    {
+                        selectedOptions.push({ id: element.value, description: element.label });
+                    }
                 }
             }
             if (selectedOptions.length > 1)
@@ -1028,4 +1074,9 @@ function getElements(form)
         }
     }
     return formData;
+}
+
+function toInteger(value)
+{
+    return value ? parseInt(value, 10) : null;
 }

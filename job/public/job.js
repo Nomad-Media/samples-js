@@ -22,11 +22,11 @@ createForm.addEventListener("submit", async function (event)
             formData.bucketName,
             formData.objectKey,
             formData.notificationCallbackUrl,
-            requestedTasks,
             formData.externalId,
-            requestedTranscodeProfiles,
             replaceExistingJob,
-            formData.assetUrl
+            formData.assetUrl,
+            requestedTasks,
+            requestedTranscodeProfiles
         );
 
         console.log(response);
@@ -47,7 +47,7 @@ createJobIdForm.addEventListener("submit", async function (event)
         const response = await nomadSdk.createJobId(
             formData.assetId,
             formData.jobResultUrl,
-            formData.externalId
+            formData.externalIdJobId
         );
 
         console.log(response);

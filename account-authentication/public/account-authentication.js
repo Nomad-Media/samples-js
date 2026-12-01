@@ -1,4 +1,5 @@
 const loginForm = document.getElementById("loginForm");
+const authenticateWithSSOForm = document.getElementById("authenticateWithSSOForm");
 const refreshTokenForm = document.getElementById("refreshTokenForm");
 const forgotPassForm = document.getElementById("forgotPasswordForm");
 const resetPassForm = document.getElementById("resetPasswordForm");
@@ -14,6 +15,18 @@ loginForm.addEventListener("submit", async function (event)
     await NomadSDK.login();
 });
 
+authenticateWithSSOForm.addEventListener("submit", async function (event) 
+{
+    event.preventDefault();
+    const formData = getElements(authenticateWithSSOForm);
+    NomadSDK.ssoProvider = formData.ssoProvider;
+    NomadSDK.ssoCode = formData.ssoCode;
+    NomadSDK.ssoState = formData.ssoState;
+    NomadSDK.ssoSessionState = formData.ssoSessionState;
+    NomadSDK.ssoRedirectUrl = formData.ssoRedirectUrl;
+    await NomadSDK.authenticateWithSSO();
+});
+
 refreshTokenForm.addEventListener("submit", async function (event) 
 {
     event.preventDefault();
@@ -24,15 +37,16 @@ forgotPassForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(forgotPassForm);
-    await NomadSDK.forgotPassword(formData.username);
+    NomadSDK.config.username = formData.username;
+    await NomadSDK.forgotPassword();
 });
 
 resetPassForm.addEventListener("submit", async function (event) 
 {
     event.preventDefault();
     const formData = getElements(resetPassForm);
+    NomadSDK.config.username = formData.username;
     await NomadSDK.resetPassword(
-        formData.username,
         formData.passcode,
         formData.password
     );

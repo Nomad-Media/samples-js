@@ -41,26 +41,21 @@ createLiveOutputProfileForm.addEventListener("submit", async function (event)
     let type = formData.createLiveOutputTypeSelect ? JSON.parse(formData.createLiveOutputTypeSelect) : null;
     type = type && type.id === "" ? null : type;
 
-    let videoBitrateMode = formData.videoBitrateMode ? JSON.parse(formData.videoBitrateMode) : null;
-    videoBitrateMode = videoBitrateMode && videoBitrateMode.id === "" ? null : videoBitrateMode;
-
-    let videoCodec = formData.videoCodec ? JSON.parse(formData.videoCodec) : null;
-    videoCodec = videoCodec && videoCodec.id === "" ? null : videoCodec;
-
     const response = await nomadSdk.createLiveOutputProfile(
         formData.name,
         type,
         formData.enabled === "true",
-        formData.audioBitrate,
+        toInteger(formData.audioBitrate),
         formData.outputStreamKey,
         formData.outputUrl,
         formData.secondaryOutputKey,
         formData.secondaryOutputUrl,
-        formData.videoBitrate,
-        videoBitrateMode,
-        videoCodec,
-        formData.videoHeight,
-        formData.videoWidth
+        toInteger(formData.videoBitrate),
+        createLiveOutputProfileForm.elements.videoBitrateMode.value || null,
+        createLiveOutputProfileForm.elements.videoCodec.value || null,
+        formData.videoFramesPerSecond ? parseFloat(formData.videoFramesPerSecond) : null,
+        toInteger(formData.videoHeight),
+        toInteger(formData.videoWidth)
     );
     console.log(response);
 });
@@ -109,30 +104,30 @@ updateLiveOutputProfileForm.addEventListener("submit", async function (event)
     let type = formData.updateLiveOutputTypeSelect ? JSON.parse(formData.updateLiveOutputTypeSelect) : null;
     type = type && type.id === "" ? null : type;
 
-    let videoBitrateMode = formData.videoBitrateMode ? JSON.parse(formData.videoBitrateMode) : null;
-    videoBitrateMode = videoBitrateMode && videoBitrateMode.id === "" ? null : videoBitrateMode;
-
-    let videoCodec = formData.videoCodec ? JSON.parse(formData.videoCodec) : null;
-    videoCodec = videoCodec && videoCodec.id === "" ? null : videoCodec;
-
     const response = await nomadSdk.updateLiveOutputProfile(
         formData.id,
         formData.name,
         type,
         formData.enabled === "true",
-        formData.audioBitrate,
+        toInteger(formData.audioBitrate),
         formData.outputStreamKey,
         formData.outputUrl,
         formData.secondaryOutputKey,
         formData.secondaryOutputUrl,
-        formData.videoBitrate,
-        videoBitrateMode,
-        videoCodec,
-        formData.videoHeight,
-        formData.videoWidth
+        toInteger(formData.videoBitrate),
+        updateLiveOutputProfileForm.elements.videoBitrateMode.value || null,
+        updateLiveOutputProfileForm.elements.videoCodec.value || null,
+        formData.videoFramesPerSecond ? parseFloat(formData.videoFramesPerSecond) : null,
+        toInteger(formData.videoHeight),
+        toInteger(formData.videoWidth)
     );
     console.log(response);
 });
+
+function toInteger(value)
+{
+    return value ? parseInt(value, 10) : null;
+}
 
 function getElements(form)
 {

@@ -26,7 +26,7 @@ In the nomad-sdk/js directory there are two versions of the Nomad SDK. There is 
 
 ## Delete User
 
-To delete a user, enter the id of the user you want to delete. If the user id is left blank, the current user's id will be used.
+To delete a user, enter the id of the user you want to delete. The user id is required.
 
 ![](images/delete-user.png)
 
@@ -113,6 +113,14 @@ To delete a user's session data, enter the id of the user you want to delete the
 > 📘 Note
 > 
 > For more information about the API call used go to [Delete User Session Data](https://developer.nomad-cms.com/docs/delete-user-session-data)
+
+## Delete User Share Data
+
+To delete a user's share data, enter the id of the user you want to delete the share data of. The user id is required.
+
+> 📘 Note
+> 
+> For more information about the API call used go to [Delete User Share Data](https://developer.nomad-cms.com/docs/delete-user-share-data)
 
 ## Delete User Content Security Data
 

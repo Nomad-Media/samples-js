@@ -84,11 +84,11 @@ mediaSearchForm.addEventListener("submit", async function (event)
 
     const formData = getElements(mediaSearchForm);
 
-    const ids = formData.ids === "" || !formData.ids ? [] : formData.ids.split(',');
+    const ids = formData.ids === "" || !formData.ids ? [] : formData.ids.split(',').map(id => id.trim());
 
     const sortFields = [];
-    const sortFieldNames = formData.sortFieldName ? (Array.isArray(formData.sortFieldName) ? formData.sortFieldName : [formData.sortFieldName]) : [];
-    const sortTypes = formData.sortType ? (Array.isArray(formData.sortType) ? formData.sortType : [formData.sortType]) : [];
+    const sortFieldNames = Array.from(mediaSearchForm.querySelectorAll('[name="sortFieldName"]')).map(input => input.value);
+    const sortTypes = Array.from(mediaSearchForm.querySelectorAll('[name="sortType"]')).map(select => select.value);
     for (let i = 0; i < sortFieldNames.length; ++i)
     {
         sortFields.push({
@@ -98,8 +98,8 @@ mediaSearchForm.addEventListener("submit", async function (event)
     }
 
     const searchQuery = formData.searchQuery;
-    const pageOffset = formData.pageOffset;
-    const pageSize = formData.pageSize;
+    const pageOffset = formData.pageOffset !== null ? Number(formData.pageOffset) : null;
+    const pageSize = formData.pageSize !== null ? Number(formData.pageSize) : null;
 
     const result = await nomadSdk.mediaSearch(
         searchQuery, ids, sortFields, pageOffset, pageSize
@@ -134,7 +134,8 @@ getMediaGroupForm.addEventListener("submit", async function (event)
 
     const mediaGroupId = formData.mediaGroupId;
     const mediaGroupFilters = formData.mediaGroupFilters === "" || !formData.mediaGroupFilters ? null : formData.mediaGroupFilters.split(',');
-    const result = await nomadSdk.getMediaGroup(mediaGroupId, mediaGroupFilters);
+    const mediaGroupLanguageId = formData.mediaGroupLanguageId;
+    const result = await nomadSdk.getMediaGroup(mediaGroupId, mediaGroupFilters, mediaGroupLanguageId);
     console.log(result);
 });
 
@@ -183,7 +184,8 @@ getMyGroupForm.addEventListener("submit", async function (event)
     const formData = getElements(getMyGroupForm);
 
     const myGroupId = formData.myGroupId;
-    const result = await nomadSdk.getMyGroup(myGroupId);
+    const myGroupFilters = formData.myGroupFilters === "" || !formData.myGroupFilters ? null : formData.myGroupFilters.split(',');
+    const result = await nomadSdk.getMyGroup(myGroupId, myGroupFilters);
     console.log(result);
 });
 
@@ -191,7 +193,10 @@ clearWatchlistForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
 
-    const result = await nomadSdk.clearWatchlist();
+    const formData = getElements(clearWatchlistForm);
+
+    const watchlistUserId = formData.watchlistUserId;
+    const result = await nomadSdk.clearWatchlist(watchlistUserId);
     console.log(result);
 });
 
@@ -227,7 +232,7 @@ formForm.addEventListener("submit", async function (event)
     const contentDefinitionId = formData.contentDefinitionId;
     const firstName = formData.firstName;
     const lastName = formData.lastName;
-    const active = formData.active;
+    const active = formData.active === "True";
     const startDate = formData.startDate;
     const lookupId = formData.lookupId;
     const description = formData.description;

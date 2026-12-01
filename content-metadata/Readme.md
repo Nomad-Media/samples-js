@@ -100,7 +100,7 @@ To delete the related content made in the example above, enter the content id of
 
 ## Bulk Update
 
-To update metadata in bulk enter the id(s) of the content(s) you want to update. Then add the collection id(s), the related content id(s), and/or the tag id(s) you want to update.
+To update metadata in bulk enter the id(s) of the content(s) you want to update. Then add the collection id(s), the related content id(s), and/or the tag id(s) you want to update. Optionally enter the schema name.
 
 ![](images/bulk-update.png)
 

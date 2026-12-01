@@ -167,7 +167,7 @@ createForm.addEventListener("submit", async function (event)
 
     const formData = getElements(createForm);
 
-    let contentId = formData.createOrUpdateEventSelect === "update" ? formData.contnetId : null;
+    let contentId = formData.createOrUpdateEventSelect === "update" ? formData.contentId : null;
 
     let name = null;
     if (formData.seriesSelect)
@@ -278,11 +278,20 @@ addForm.addEventListener("submit", async function (event)
             ? JSON.parse(formData.externalOutputProfilesSelect)
             : [JSON.parse(formData.externalOutputProfilesSelect)]
         : null;
+    const status = !formData.statusId
+        ? null : { id: formData.statusId, description: formData.statusName };
+    const liveChannel = !formData.liveChannelId
+        ? null : { id: formData.liveChannelId, description: formData.liveChannelName };
+    const overrideSettings = formData.overrideSettings
+        ? formData.overrideSettings === "true" : null;
+    const outputProfileGroup = !formData.outputProfileGroupId
+        ? null : { id: formData.outputProfileGroupId, description: formData.outputProfileGroupName };
 
     await nomadSdk.addLiveScheduleToEvent(
         formData.addEventId, slateVideo, prerollVideo, postrollVideo, formData.isSecureOutput === "true",
-        archiveFolder, primaryLivestreamInput, backupLivestreamInput, formData.primaryLivesteamInputUrl,
-        formData.backupLivestreamInputUrl, externalOutputProfiles
+        archiveFolder, primaryLivestreamInput, backupLivestreamInput, formData.primaryLivestreamInputUrl,
+        formData.backupLivestreamInputUrl, externalOutputProfiles, status, formData.statusMessage,
+        liveChannel, overrideSettings, outputProfileGroup
     );
 });
 
@@ -292,9 +301,11 @@ extendForm.addEventListener("submit", async function (event)
 
     const formData = getElements(extendForm);
 
+    const recurringDays = JSON.parse(formData.daysOfTheWeekSelect);
+
     await nomadSdk.extendLiveSchedule(
-        formData.extendEventId, JSON.parse(formData.daysOfTheWeekSelect), formData.recurringWeeks,
-        formData.endDatetime, formData.timeZoneOffsetSeconds
+        formData.extendEventId, Array.isArray(recurringDays) ? recurringDays : [recurringDays],
+        Number(formData.recurringWeeks), formData.endDatetime
     );
 });
 

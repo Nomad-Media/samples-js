@@ -11,6 +11,7 @@ const deleteUserLikesDataForm = document.getElementById("deleteUserLikesDataForm
 const deleteUserFavoritesDataForm = document.getElementById("deleteUserFavoritesDataForm");
 const deleteUserSavedSearchDataForm = document.getElementById("deleteUserSavedSearchDataForm");
 const deleteUserSessionDataForm = document.getElementById("deleteUserSessionDataForm");
+const deleteUserShareDataForm = document.getElementById("deleteUserShareDataForm");
 const deleteUserContentSecurityDataForm = document.getElementById("deleteUserContentSecurityDataForm");
 const deleteUserVideoTrackingDataForm = document.getElementById("deleteUserVideoTrackingDataForm");
 
@@ -77,6 +78,13 @@ deleteUserSessionDataForm.addEventListener("submit", async function (event)
     await nomadSdk.deleteUserSessionData(userData.userId);
 });
 
+deleteUserShareDataForm.addEventListener("submit", async function (event)
+{
+    event.preventDefault();
+    const userData = getElements(deleteUserShareDataForm);
+    await nomadSdk.deleteUserShareData(userData.userId);
+});
+
 deleteUserContentSecurityDataForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
@@ -85,9 +93,10 @@ deleteUserContentSecurityDataForm.addEventListener("submit", async function (eve
         userData.contentId,
         userData.contentDefinitionId,
         userData.email,
+        userData.userId,
         userData.id,
         userData.keyName,
-        `${userData.expirationDate}Z`
+        userData.expirationDate ? `${userData.expirationDate}Z` : undefined
     );
 });
 
@@ -99,17 +108,18 @@ deleteUserVideoTrackingDataForm.addEventListener("submit", async function (event
         userData.assetId,
         userData.contentId,
         userData.videoTrackingAttribute,
+        userData.userId,
         userData.id,
         userData.isFirstQuartile === "true",
-        userData.isMidpoint === "true",
+        userData.isMidPoint === "true",
         userData.isThirdQuartile === "true",
         userData.isComplete === "true",
         userData.isHidden === "true",
         userData.isLiveStream === "true",
-        userData.maxSeconds,
-        userData.lastSeconds,
-        userData.totalSeconds,
-        userData.lastBeaconDate,
+        userData.maxSeconds !== null ? Number(userData.maxSeconds) : undefined,
+        userData.lastSeconds !== null ? Number(userData.lastSeconds) : undefined,
+        userData.totalSeconds !== null ? Number(userData.totalSeconds) : undefined,
+        userData.lastBeaconDate ? `${userData.lastBeaconDate}Z` : undefined,
         userData.keyName
     );
 });
@@ -123,7 +133,8 @@ function getElements(form)
         {
             if (input.type !== "checkbox" || (input.type === "checkbox" && input.checked))
             {
-                formData[input.id || input.name] = input.value;
+                const value = input.value !== "" ? input.value : null;
+                formData[input.id || input.name] = value;
             }
         }
     }

@@ -40,9 +40,9 @@
     <form id="getConfigForm">
         <label for="configType">Config Type</label>
         <select id="configType">
-            <option value="Admin">Admin</option>
-            <option value="Lambda">Lambda</option>
-            <option value="Groundtruth">Groundtruth</option>
+            <option value="1">Admin</option>
+            <option value="2">Lambda</option>
+            <option value="3">Groundtruth</option>
         </select>
             
         <br><br>
@@ -56,6 +56,33 @@
 
     <h3>Clear Server Cache</h3>
     <form id="clearServerCacheForm">
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Misc Functions</h3>
+    <form id="miscFunctionsForm">
+        <label for="miscUrlPath">Url Path</label>
+        <input type="text" id="miscUrlPath" placeholder="lookup/117" required>
+
+        <label for="miscMethod">Method</label>
+        <select id="miscMethod">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+        </select>
+
+        <label for="miscBody">Body (JSON)</label>
+        <input type="text" id="miscBody">
+
+        <label for="miscNotApiPath">Not API Path</label>
+        <select id="miscNotApiPath">
+            <option value="false">False</option>
+            <option value="true">True</option>
+        </select>
+
+        <br><br>
         <button type="submit">Submit</button>
     </form>
 </body>

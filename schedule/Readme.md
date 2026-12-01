@@ -36,7 +36,7 @@ To create an intelligent playlist, you need to enter the end search and search d
 
 ## Create Intelligent Schedule
 
-To create an intelligent schedule, you need to enter the default video asset id, name, and timezone. Then optionally, enter the id of the thumbnail asset.
+To create an intelligent schedule, you need to enter the default video asset id, name, and timezone. Then optionally, enter the id of the thumbnail asset, the route name, whether or not to loop the playlist, and the properties (JSON).
 
 ![](images/create-intelligent-schedule.png)
 
@@ -46,7 +46,7 @@ To create an intelligent schedule, you need to enter the default video asset id,
 
 ## Create Playlist
 
-To create a playlist, enter the name, whether or not to loop the playlist, and, optionally, the id of the thumbnail asset. If you set Loop Playlist to false, you need to enter the id of the default video asset.~~~~
+To create a playlist, enter the name, whether or not to loop the playlist, and, optionally, the id of the thumbnail asset. If you set Loop Playlist to false, you need to enter the id of the default video asset. Optionally, enter the route name, time zone, and properties (JSON).~~~~
 
 ![](images/create-playlist.png)
 
@@ -216,7 +216,7 @@ To move a schedule item, enter the id of the schedule the item is in, the id of 
 
 ## Publish Intelligent Schedule
 
-To publish an intelligent schedule, enter the id of the intelligent schedule and the number of days it is to be locked.
+To publish an intelligent schedule, enter the id of the intelligent schedule and the number of days it is to be locked. Optionally, set Background to true to publish in the background.
 
 ![](images/publish-intelligent-schedule.png)
 
@@ -226,7 +226,7 @@ To publish an intelligent schedule, enter the id of the intelligent schedule and
 
 ## Start Schedule
 
-To start a schedule, enter the id of the schedule and whether or not you want it to clean up on failure.
+To start a schedule, enter the id of the schedule and whether or not you want it to clean up on failure. Optionally, set Background to true to start in the background.
 
 ![](images/start-schedule.png)
 
@@ -236,7 +236,7 @@ To start a schedule, enter the id of the schedule and whether or not you want it
 
 ## Stop Schedule
 
-To stop a schedule, enter the id of the schedule and whether or not you want to force the stop.
+To stop a schedule, enter the id of the schedule and whether or not you want to force the stop. Optionally, set Background to true to stop in the background.
 
 ![](images/stop-schedule.png)
 

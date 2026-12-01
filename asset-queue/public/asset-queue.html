@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Asset Queue</title>
+
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fav Icon -->
+    <link rel="shortcut icon" href="favicon.ico">
+
+     <!-- Google Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ 
+     <!-- Sweet Alert 2 -->
+     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-material-ui@5.0.4/material-ui.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" type="text/css" href="asset-queue.css">
+
+    <!-- JS -->
+    <script type="module" src="asset-queue.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Asset Queue</h1>
+    <h3>Add Downloads To Queue</h3>
+    <form id="addDownloadsToQueueForm">
+        <label for="addDownloadsIds">Asset Ids (comma separated):</label>
+        <input type="text" id="addDownloadsIds" required>
+
+        <label for="addDownloadsDownloadProxy">Download Proxy:</label>
+        <select id="addDownloadsDownloadProxy">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Add Uploads To Queue</h3>
+    <form id="addUploadsToQueueForm">
+        <label for="addUploadsFileName">File Name:</label>
+        <input type="text" id="addUploadsFileName" required>
+
+        <label for="addUploadsFileSize">File Size (bytes):</label>
+        <input type="number" id="addUploadsFileSize" required>
+
+        <label for="addUploadsMimeType">Mime Type:</label>
+        <input type="text" id="addUploadsMimeType">
+
+        <label for="addUploadsDestinationFolderId">Destination Folder Id:</label>
+        <input type="text" id="addUploadsDestinationFolderId">
+
+        <label for="addUploadsChunkSize">Chunk Size (bytes):</label>
+        <input type="number" id="addUploadsChunkSize" value="8388608" required>
+
+        <label for="addUploadsUploadOverwriteOption">Upload Overwrite Option:</label>
+        <select id="addUploadsUploadOverwriteOption">
+            <option value=""></option>
+            <option value="continue">Continue</option>
+            <option value="replace">Replace</option>
+            <option value="cancel">Cancel</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Cancel Transfer</h3>
+    <form id="cancelTransferForm">
+        <label for="cancelTransferDirection">Direction:</label>
+        <select id="cancelTransferDirection" required>
+            <option value="uploads">Uploads</option>
+            <option value="downloads">Downloads</option>
+        </select>
+
+        <label for="cancelTransferId">Transfer Id:</label>
+        <input type="text" id="cancelTransferId" required>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Clear Transfer History</h3>
+    <form id="clearTransferHistoryForm">
+        <label for="clearTransferHistoryDirection">Direction:</label>
+        <select id="clearTransferHistoryDirection">
+            <option value=""></option>
+            <option value="Upload">Upload</option>
+            <option value="Download">Download</option>
+            <option value="All">All</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Delete Transfers</h3>
+    <form id="deleteTransfersForm">
+        <label for="deleteTransfersDirection">Direction:</label>
+        <select id="deleteTransfersDirection" required>
+            <option value="uploads">Uploads</option>
+            <option value="downloads">Downloads</option>
+        </select>
+
+        <label for="deleteTransfersIds">Transfer Ids (comma separated):</label>
+        <input type="text" id="deleteTransfersIds" required>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Get Transfer</h3>
+    <form id="getTransferForm">
+        <label for="getTransferDirection">Direction:</label>
+        <select id="getTransferDirection" required>
+            <option value="uploads">Uploads</option>
+            <option value="downloads">Downloads</option>
+        </select>
+
+        <label for="getTransferId">Transfer Id:</label>
+        <input type="text" id="getTransferId" required>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Get Transfers</h3>
+    <form id="getTransfersForm">
+        <label for="getTransfersDirection">Direction:</label>
+        <select id="getTransfersDirection">
+            <option value=""></option>
+            <option value="Upload">Upload</option>
+            <option value="Download">Download</option>
+            <option value="All">All</option>
+        </select>
+
+        <label for="getTransfersStatuses">Statuses (comma separated: Queued, Downloading, Uploading, Error, Complete, Cancelled):</label>
+        <input type="text" id="getTransfersStatuses">
+
+        <label for="getTransfersPageSize">Page Size:</label>
+        <input type="number" id="getTransfersPageSize">
+
+        <label for="getTransfersCursor">Cursor:</label>
+        <input type="text" id="getTransfersCursor">
+
+        <label for="getTransfersOldestFirst">Oldest First:</label>
+        <select id="getTransfersOldestFirst">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <label for="getTransfersSortBy">Sort By:</label>
+        <input type="text" id="getTransfersSortBy">
+
+        <label for="getTransfersSortDescending">Sort Descending:</label>
+        <select id="getTransfersSortDescending">
+            <option value=""></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Get Transfers Summary</h3>
+    <form id="getTransfersSummaryForm">
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Requeue Transfer</h3>
+    <form id="requeueTransferForm">
+        <label for="requeueTransferDirection">Direction:</label>
+        <select id="requeueTransferDirection" required>
+            <option value="uploads">Uploads</option>
+            <option value="downloads">Downloads</option>
+        </select>
+
+        <label for="requeueTransferId">Transfer Id:</label>
+        <input type="text" id="requeueTransferId" required>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Update Transfer</h3>
+    <form id="updateTransferForm">
+        <label for="updateTransferDirection">Direction:</label>
+        <select id="updateTransferDirection" required>
+            <option value="uploads">Uploads</option>
+            <option value="downloads">Downloads</option>
+        </select>
+
+        <label for="updateTransferId">Transfer Id:</label>
+        <input type="text" id="updateTransferId" required>
+
+        <label for="updateTransferStatus">Transfer Status:</label>
+        <select id="updateTransferStatus">
+            <option value=""></option>
+            <option value="Queued">Queued</option>
+            <option value="Downloading">Downloading</option>
+            <option value="Uploading">Uploading</option>
+            <option value="Error">Error</option>
+            <option value="Complete">Complete</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <label for="updateTransferCompletePercentage">Complete Percentage:</label>
+        <input type="number" id="updateTransferCompletePercentage" min="0" max="100">
+
+        <label for="updateTransferBytesTransferred">Bytes Transferred:</label>
+        <input type="number" id="updateTransferBytesTransferred">
+
+        <label for="updateTransferErrorMessage">Error Message:</label>
+        <input type="text" id="updateTransferErrorMessage">
+
+        <label for="updateTransferBytesTotal">Bytes Total:</label>
+        <input type="number" id="updateTransferBytesTotal">
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

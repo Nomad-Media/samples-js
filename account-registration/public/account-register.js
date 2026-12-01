@@ -14,7 +14,8 @@ registerForm.addEventListener("submit", async function (event)
         formData.email,
         formData.firstName,
         formData.lastName,
-        formData.password
+        formData.password,
+        formData.properties ? JSON.parse(formData.properties) : undefined
     );
 });
 
@@ -32,7 +33,7 @@ resendForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(resendForm);
-    await nomadSDK.resend(formData.email);
+    await nomadSDK.resendCode(formData.email);
 });
 
 function getElements(form)

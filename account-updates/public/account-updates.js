@@ -2,6 +2,7 @@ import NomadMediaSDK from "@nomad-media/full";
 import config from "../config.js";
 const nomadSDK = new NomadMediaSDK(config);
 
+const getUserForm = document.getElementById("getUserForm");
 const updateForm = document.getElementById("updateForm");
 const emailForm = document.getElementById("changeEmailForm");
 const passwordForm = document.getElementById("changePassForm");
@@ -36,6 +37,13 @@ async function getOptions()
 
 getOptions();
 
+getUserForm.addEventListener("submit", async function (event)
+{
+    event.preventDefault();
+    const user = await nomadSDK.getUser();
+    console.log(user);
+});
+
 updateForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
@@ -59,14 +67,14 @@ emailForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(emailForm);
-    await nomadSDK.changeEmail(formData.changeEmail, formData.password);
+    await nomadSDK.changeEmail(formData.changeEmail);
 });
 
 passwordForm.addEventListener("submit", async function (event)
 {
     event.preventDefault();
     const formData = getElements(passwordForm);
-    await nomadSDK.changePassword(formData.currentPassword, formData.newPassword);
+    await nomadSDK.changePassword(formData.newPassword);
 });
 
 function getElements(form)

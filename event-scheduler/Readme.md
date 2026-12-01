@@ -36,7 +36,7 @@ To create or update an event, first select whether you want to create or update 
 
 ## Add Live Schedule To Event
 
-To add a live schedule to an event, you need to enter the id of the event you want to add the live schedule to. Either the Primary Livestream Input, or the Primary Livesteam Input URL is required.
+To add a live schedule to an event, you need to enter the id of the event you want to add the live schedule to. Either the Primary Livestream Input, or the Primary Livesteam Input URL is required. Optionally, you can include the status, status message, live channel, override settings, and output profile group of the live schedule.
 
 ![](images/add-live-schedule-to-event.png)
 

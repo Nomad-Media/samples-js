@@ -34,6 +34,10 @@ To login, click the login button. (Note the NomadSDK automatically logs you in).
 > 
 > For more information about the API call used go to [Login](https://developer.nomad-cms.com/docs/login)
 
+## Authenticate With SSO
+
+To authenticate with SSO, enter the "SSO Provider", "SSO Code", "SSO State" and "SSO Session State" returned by your SSO provider, or enter the full "SSO Redirect URL", then click the authenticate with SSO button.
+
 ## Refresh Token
 
 To refresh the authentication token, click the refresh token button. (Note the NomadSDK automatically refreshes the token before it expires).
@@ -57,7 +61,7 @@ If you forgot your password, enter your email under "Enter Username" under "Forg
 
 ## Reset Password
 
-Enter your code into "Enter Code" under "Reset Password" and your password will be reset.
+Enter your email into "Enter Username", your code into "Enter Code" and your new password into "Enter New Password" under "Reset Password" and your password will be reset.
 
 ![](images/reset-password.png)
 

@@ -26,7 +26,7 @@ In the nomad-sdk/js directory there are two versions of the Nomad SDK. There is 
 
 ## Register User
 
-For the inputs, you first need to enter your email into "Email" and click the "Register" button. Check your email to see if you received a code from Nomad.
+For the inputs, you first need to enter your email into "Email", your first name, last name and password, and optionally custom properties as JSON into "Properties (JSON)", then click the "Register" button. Check your email to see if you received a code from Nomad.
 
 ![](images/register-user.png)
 ![](images/register-email.png)

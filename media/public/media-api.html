@@ -38,10 +38,10 @@
         <input type="text" id="searchQuery">
 
         <label for="pageOffset">Page Offset:</label>
-        <input type="text" id="pageOffset">
+        <input type="number" id="pageOffset" min="0">
 
         <label for="pageSize">Page Size:</label>
-        <input type="text" id="pageSize">
+        <input type="number" id="pageSize" min="1">
 
         <label for="ids">Ids:</label>
         <input type="text" id="ids" placeholder="e.g. id1,id2">
@@ -77,6 +77,9 @@
 
         <label for="mediaGroupFilters">Media Group Filters:</label>
         <input type="text" id="mediaGroupFilters" placeholder="e.g. filter1,filter2">
+
+        <label for="mediaGroupLanguageId">Language Id:</label>
+        <input type="text" id="mediaGroupLanguageId">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -115,12 +118,19 @@
         <label for="myGroupId">My Group Id:</label>
         <input type="text" id="myGroupId" required>
 
+        <label for="myGroupFilters">My Group Filters:</label>
+        <input type="text" id="myGroupFilters" placeholder="e.g. filter1,filter2">
+
         <br><br>
         <button type="submit">Submit</button>
     </form>
 
     <h3>Clear Watchlist</h3>
     <form id="clearWatchlistForm">
+        <label for="watchlistUserId">User Id:</label>
+        <input type="text" id="watchlistUserId" required>
+
+        <br><br>
         <button type="submit">Submit</button>
     </form>
 

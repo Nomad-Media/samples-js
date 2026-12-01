@@ -9,6 +9,7 @@ const removeTagForm = document.getElementById("removeTagOrCollectionForm");
 const deleteTagForm = document.getElementById("deleteTagOrCollectionForm");
 const addRelatedContentForm = document.getElementById("addRelatedContentForm");
 const deleteRelatedContentForm = document.getElementById("deleteRelatedContentForm");
+const bulkUpdateMetadataForm = document.getElementById("bulkUpdateMetadataForm");
 const addCustomPropertiesForm = document.getElementById("addCustomProperties");
 
 const createTagOrCollection = document.getElementById("createTagOrCollection");
@@ -106,7 +107,7 @@ addTagForm.addEventListener("submit", async function (event)
         formData.addTagContentDefinition,
         formData.addTagName,
         formData.addTagId,
-        formData.createNew
+        formData.createNew === "true"
     );
 });
 
@@ -198,6 +199,23 @@ deleteRelatedContentForm.addEventListener("submit", async function (event)
         formData.deleteRelatedContentId,
         formData.deleteRelatedRelatedContentId,
         formData.deleteRelatedContentDefinition
+    );
+});
+
+bulkUpdateMetadataForm.addEventListener("submit", async function (event)
+{
+    event.preventDefault();
+
+    const formData = getElements(bulkUpdateMetadataForm);
+
+    const splitIds = (value) => value ? value.split(",").map(id => id.trim()) : null;
+
+    await nomadSdk.bulkUpdateMetadata(
+        splitIds(formData.bulkUpdateContentIds),
+        splitIds(formData.bulkUpdateCollectionIds),
+        splitIds(formData.bulkUpdateRelatedContentIds),
+        splitIds(formData.bulkUpdateTagIds),
+        formData.bulkUpdateSchemaName
     );
 });
 

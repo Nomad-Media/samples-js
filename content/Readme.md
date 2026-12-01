@@ -36,7 +36,7 @@ To get a content, enter the content and content definition id and if it is a rev
 
 ## Create Content
 
-To create content, enter the id of the content definition you want to add the content to. This will create a new blank content in your content definition.
+To create content, enter the id of the content definition you want to add the content to. Optionally enter the language id and the properties (in json) to save to the new content. Without properties, this will create a new blank content in your content definition.
 
 ![](images/create-content.png)
 
@@ -54,6 +54,14 @@ To update content, enter the id of the content definition you want to update the
 > 
 > For more information about the API call used go to [Update Content](https://developer.nomad-cms.com/docs/update-content)
 
+## Deactivate Content User Tracking
+
+To deactivate content user tracking, enter the session id, the id and content definition id of the content, and select whether to deactivate the user tracking.
+
+> 📘 Note
+> 
+> For more information about the API call used go to [Deactivate Content User Tracking](https://developer.nomad-cms.com/docs/deactivate-content-user-track)
+
 ## Get Content User Tracking
 
 To get user tracking, enter the id and content definition id of the content you want to get the user tracking of.
@@ -63,6 +71,14 @@ To get user tracking, enter the id and content definition id of the content you 
 > 📘 Note
 > 
 > For more information about the API call used go to [Gets Content User Track](https://developer.nomad-cms.com/docs/get-content-user-track)
+
+## Get Content User Track Touch
+
+To get the content user track touch, enter the id and content definition id of the content you want to get the user track touch of.
+
+> 📘 Note
+> 
+> For more information about the API call used go to [Get Content User Track Touch](https://developer.nomad-cms.com/docs/get-content-user-track-touch)
 
 ## Delete Content
 

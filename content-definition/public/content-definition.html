@@ -31,6 +31,11 @@
 <body>
 
     <h1>Content Definition</h1>
+    <h3>Create Content Definition</h3>
+    <form id="createContentDefinitionForm">
+        <button type="submit">Create Content Definition</button>
+    </form>
+
     <h3>Get Content Definitions</h3>
     <form id="getContentDefinitionsForm">
         <label for="contentManagementType">Content Management Type:</label>
@@ -66,6 +71,62 @@
 
         <br><br>
         <button type="submit">Get Content Definition</button>
+    </form>
+
+    <h3>Update Content Definition</h3>
+    <form id="updateContentDefinitionForm">
+        <label for="contentDefinitionId">Content Definition Id:</label>
+        <input type="text" id="contentDefinitionId" required>
+
+        <label for="name">Name:</label>
+        <input type="text" id="name">
+
+        <label for="contentFields">Content Fields (json):</label>
+        <input type="text" id="contentFields">
+
+        <label for="contentDefinitionGroup">Content Definition Group:</label>
+        <input type="text" id="contentDefinitionGroup">
+
+        <label for="contentDefinitionType">Content Definition Type:</label>
+        <input type="text" id="contentDefinitionType">
+
+        <label for="displayField">Display Field:</label>
+        <input type="text" id="displayField">
+
+        <label for="routeItemNameField">Route Item Name Field:</label>
+        <input type="text" id="routeItemNameField">
+
+        <label for="securityGroups">Security Groups (separated by comma):</label>
+        <input type="text" id="securityGroups">
+
+        <label for="systemRoles">System Roles (separated by comma):</label>
+        <input type="text" id="systemRoles">
+
+        <label for="includeInTags">Include In Tags:</label>
+        <select id="includeInTags">
+            <option value=""></option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+
+        <label for="indexContent">Index Content:</label>
+        <select id="indexContent">
+            <option value=""></option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Update Content Definition</button>
+    </form>
+
+    <h3>Delete Content Definition</h3>
+    <form id="deleteContentDefinitionForm">
+        <label for="contentDefinitionId">Content Definition Id:</label>
+        <input type="text" id="contentDefinitionId" required>
+
+        <br><br>
+        <button type="submit">Delete Content Definition</button>
     </form>
 </body>
 </html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Guest Registration</title>
+
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fav Icon -->
+    <link rel="shortcut icon" href="favicon.ico">
+
+     <!-- Google Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ 
+     <!-- Sweet Alert 2 -->
+     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-material-ui@5.0.4/material-ui.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" type="text/css" href="guest-registration.css">
+
+    <!-- JS -->
+    <script type="module" src="guest-registration.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Guest Registration</h1>
+    <h3>Guest Invite</h3>
+    <form id="guestInviteForm">
+        <label for="guestInviteContentId">Content Id:</label>
+        <input type="text" id="guestInviteContentId" required>
+
+        <label for="guestInviteContentDefinitionId">Content Definition Id:</label>
+        <input type="text" id="guestInviteContentDefinitionId" required>
+
+        <label for="guestInviteUserId">User Id:</label>
+        <input type="text" id="guestInviteUserId" required>
+
+        <label for="guestInviteEmails">Emails (comma separated):</label>
+        <input type="text" id="guestInviteEmails" required>
+
+        <label for="guestInviteContentSecurityAttribute">Content Security Attribute:</label>
+        <select id="guestInviteContentSecurityAttribute" required>
+            <option value="Undefined">Undefined</option>
+            <option value="Guest">Guest</option>
+            <option value="Demo">Demo</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Register Guest</h3>
+    <form id="registerGuestForm">
+        <label for="registerGuestEmail">Email:</label>
+        <input type="text" id="registerGuestEmail" required>
+
+        <label for="registerGuestFirstName">First Name:</label>
+        <input type="text" id="registerGuestFirstName" required>
+
+        <label for="registerGuestLastName">Last Name:</label>
+        <input type="text" id="registerGuestLastName" required>
+
+        <label for="registerGuestPassword">Password:</label>
+        <input type="password" id="registerGuestPassword" required>
+
+        <label for="registerGuestProperties">Properties (JSON):</label>
+        <input type="text" id="registerGuestProperties">
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Remove Guest</h3>
+    <form id="removeGuestForm">
+        <label for="removeGuestContentId">Content Id:</label>
+        <input type="text" id="removeGuestContentId" required>
+
+        <label for="removeGuestContentDefinitionId">Content Definition Id:</label>
+        <input type="text" id="removeGuestContentDefinitionId" required>
+
+        <label for="removeGuestUserId">User Id:</label>
+        <input type="text" id="removeGuestUserId" required>
+
+        <label for="removeGuestEmails">Emails (comma separated):</label>
+        <input type="text" id="removeGuestEmails" required>
+
+        <label for="removeGuestContentSecurityAttribute">Content Security Attribute:</label>
+        <select id="removeGuestContentSecurityAttribute" required>
+            <option value="Undefined">Undefined</option>
+            <option value="Guest">Guest</option>
+            <option value="Demo">Demo</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

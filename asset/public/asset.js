@@ -3,9 +3,11 @@ import config from "../config.js";
 const nomadSDK = new NomadMediaSDK(config);
 
 const archiveAssetForm = document.getElementById("archiveAssetForm");
-const batchActionForm = document.getElementById("batchActionForm");
-const batchActionActionArgumentsDiv = document.getElementById("batchActionActionArgumentsDiv");
-const batchActionAddActionArgumentButton = document.getElementById("batchActionAddActionArgumentButton");
+const autoClipAssetForm = document.getElementById("autoClipAssetForm");
+const autoClipAssetTagsSelect = document.getElementById("autoClipAssetTagsSelect");
+const autoClipAssetCollectionsSelect = document.getElementById("autoClipAssetCollectionsSelect");
+const autoClipAssetRelatedContentsContentDefinitionsSelect = document.getElementById("autoClipAssetRelatedContentsContentDefinitionsSelect");
+const autoClipAssetRelatedContentsSelect = document.getElementById("autoClipAssetRelatedContentsSelect");
 const buildMediaForm = document.getElementById("buildMediaForm");
 const buildMediaSourcesDiv = document.getElementById("buildMediaSourcesDiv");
 const buildMediaAddSourceButton = document.getElementById("buildMediaAddSourceButton");
@@ -19,10 +21,7 @@ const clipAssetCollectionsSelect = document.getElementById("clipAssetCollections
 const clipAssetRelatedContentsContentDefinitionsSelect = document.getElementById("clipAssetRelatedContentsContentDefinitionsSelect");
 const clipAssetRelatedContentsSelect = document.getElementById("clipAssetRelatedContentsSelect");
 const copyAssetForm = document.getElementById("copyAssetForm");
-const copyAssetActionArgumentsDiv = document.getElementById("copyAssetActionArgumentsDiv");
-const copyAssetAddActionArgumentButton = document.getElementById("copyAssetAddActionArgumentButton");
 const createAnnotationForm = document.getElementById("createAnnotationForm");
-const createAnnotationCountrySelect = document.getElementById("createAnnotationCountrySelect");
 const createAssetAdBreakForm = document.getElementById("createAssetAdBreakForm");
 const createAssetAdBreakTagsSelect = document.getElementById("createAssetAdBreakTagsSelect");
 const createAssetAdBreakLabelsSelect = document.getElementById("createAssetAdBreakLabelsSelect");
@@ -52,8 +51,6 @@ const importAnnotationsAddAnnotationButton = document.getElementById("importAnno
 const indexAssetForm = document.getElementById("indexAssetForm");
 const localRestoreAssetForm = document.getElementById("localRestoreAssetForm");
 const moveAssetForm = document.getElementById("moveAssetForm");
-const moveAssetActionArgumentsDiv = document.getElementById("moveAssetActionArgumentsDiv");
-const moveAssetAddActionArgumentButton = document.getElementById("moveAssetAddActionArgumentButton");
 const recordsAssetTrackingBeaconForm = document.getElementById("recordsAssetTrackingBeaconForm");
 const recordsAssetTrackingBeaconLiveChannelSelect = document.getElementById("recordsAssetTrackingBeaconLiveChannelSelect");
 const registerAssetForm = document.getElementById("registerAssetForm");
@@ -61,6 +58,8 @@ const registerAssetTagsSelect = document.getElementById("registerAssetTagsSelect
 const registerAssetCollectionsSelect = document.getElementById("registerAssetCollectionsSelect");
 const registerAssetRelatedContentsContentDefinitionsSelect = document.getElementById("registerAssetRelatedContentsContentDefinitionsSelect");
 const registerAssetRelatedContentsSelect = document.getElementById("registerAssetRelatedContentsSelect");
+const registerAssetCustomAttributesDiv = document.getElementById("registerAssetCustomAttributesDiv");
+const registerAssetAddCustomAttributeButton = document.getElementById("registerAssetAddCustomAttributeButton");
 const reprocessAssetForm = document.getElementById("reprocessAssetForm");
 const restoreAssetForm = document.getElementById("restoreAssetForm");
 const shareAssetForm = document.getElementById("shareAssetForm");
@@ -71,7 +70,6 @@ const transcribeAssetForm = document.getElementById("transcribeAssetForm");
 const transcribeAssetDiv = document.getElementById("transcribeAssetDiv");
 const transcribeAssetAddTranscriptButton = document.getElementById("transcribeAssetAddTranscriptButton");
 const updateAnnotationForm = document.getElementById("updateAnnotationForm");
-const updateAnnotationCountrySelect = document.getElementById("updateAnnotationCountrySelect");
 const updateAssetForm = document.getElementById("updateAssetForm");
 const updateAssetCustomPropertiesDiv = document.getElementById("updateAssetCustomPropertiesDiv");
 const updateAssetAddCustomPropertyButton = document.getElementById("updateAssetAddCustomPropertyButton");
@@ -98,7 +96,6 @@ async function initializeData()
     
     await Promise.all([
         getCollectionList(),
-        getCountryList(),
         getLabelList(),
         getLanguageList(),
         getLiveChannels(),
@@ -130,11 +127,13 @@ async function getContentDefinitions()
             const option = document.createElement("option");
             option.value = contentDefinition.contentDefinitionId;
             option.textContent = contentDefinition.properties.title;
-            buildMediaRelatedContentsContentDefinitionsSelect.appendChild(option);
+            autoClipAssetRelatedContentsContentDefinitionsSelect.appendChild(option);
+            buildMediaRelatedContentsContentDefinitionsSelect.appendChild(option.cloneNode(true));
             clipAssetRelatedContentsContentDefinitionsSelect.appendChild(option.cloneNode(true));
             registerAssetRelatedContentsContentDefinitionsSelect.appendChild(option.cloneNode(true));
         }
 
+        $(autoClipAssetRelatedContentsContentDefinitionsSelect).select2();
         $(buildMediaRelatedContentsContentDefinitionsSelect).select2();
         $(clipAssetRelatedContentsContentDefinitionsSelect).select2();
         $(registerAssetRelatedContentsContentDefinitionsSelect).select2();
@@ -152,35 +151,16 @@ async function getCollectionList()
             let option = document.createElement("option");
             option.value = collectionList[collectionIdx].id;
             option.text = collectionList[collectionIdx].title;
-            buildMediaCollectionsSelect.appendChild(option);
+            autoClipAssetCollectionsSelect.appendChild(option);
+            buildMediaCollectionsSelect.appendChild(option.cloneNode(true));
             clipAssetCollectionsSelect.appendChild(option.cloneNode(true));
             registerAssetCollectionsSelect.appendChild(option.cloneNode(true));
         }
 
+        $(autoClipAssetCollectionsSelect).select2();
         $(buildMediaCollectionsSelect).select2();
         $(clipAssetCollectionsSelect).select2();
         $(registerAssetCollectionsSelect).select2();
-    }
-}
-
-async function getCountryList()
-{
-    const lookup = await nomadSDK.miscFunctions("config/ea1d7060-6291-46b8-9468-135e7b94021b/lookups.json", "GET", null, true);
-    const countryList = lookup[5].children;
-
-    if (countryList)
-    {
-        for (let countryIdx = 0; countryIdx < countryList.length; ++countryIdx)
-        {
-            let option = document.createElement("option");
-            option.value = countryList[countryIdx].id;
-            option.text = countryList[countryIdx].label;
-            createAnnotationCountrySelect.appendChild(option);
-            updateAnnotationCountrySelect.appendChild(option.cloneNode(true));
-        }
-
-        $(createAnnotationCountrySelect).select2();
-        $(updateAnnotationCountrySelect).select2();
     }
 }
 
@@ -268,13 +248,15 @@ async function getTagList()
             let option = document.createElement("option");
             option.value = tagList[tagIdx].id;
             option.text = tagList[tagIdx].title;
-            buildMediaTagsSelect.appendChild(option);
+            autoClipAssetTagsSelect.appendChild(option);
+            buildMediaTagsSelect.appendChild(option.cloneNode(true));
             clipAssetTagsSelect.appendChild(option.cloneNode(true));
             createAssetAdBreakTagsSelect.appendChild(option.cloneNode(true));
             registerAssetTagsSelect.appendChild(option.cloneNode(true));
             updateAssetAdBreakTagsSelect.appendChild(option.cloneNode(true));
         }
 
+        $(autoClipAssetTagsSelect).select2();
         $(buildMediaTagsSelect).select2();
         $(clipAssetTagsSelect).select2();
         $(createAssetAdBreakTagsSelect).select2();
@@ -322,6 +304,11 @@ async function populateRelatedContentSelect(contentDefinitionId, relatedContents
     $(relatedContentsSelect).select2();
 }
 
+$("#autoClipAssetRelatedContentsContentDefinitionsSelect").on("select2:select", async function(event)
+{
+    await populateRelatedContentSelect(event.params.data.id, autoClipAssetRelatedContentsSelect);
+});
+
 $("#buildMediaRelatedContentsContentDefinitionsSelect").on("select2:select", async function(event)
 {
     await populateRelatedContentSelect(event.params.data.id, buildMediaRelatedContentsSelect);
@@ -346,50 +333,55 @@ archiveAssetForm.addEventListener("submit", async (event) =>
     await nomadSDK.archiveAsset(formData.assetId);
 });
 
-batchActionAddActionArgumentButton.addEventListener('click', function() 
-{
-    createAddButtonElements(["Argument Key", "Argument Value"], 
-        ["argumentKey", "argumentValue"], batchActionActionArgumentsDiv);
-});
-
-batchActionForm.addEventListener("submit", async (event) =>
+autoClipAssetForm.addEventListener("submit", async (event) =>
 {
     event.preventDefault();
+    const formData = getElements(autoClipAssetForm);
 
-    const formData = getElements(batchActionForm);
-
-    let batchAction = null;
-    if (formData.batchActionId)
+    let collections = null;
+    if (formData.autoClipAssetCollectionsSelect)
     {
-        batchAction = {
-            id: formData.batchActionId,
-            description: formData.batchActionActionArgumentsDiv
-        };
+        const parsed = JSON.parse(formData.autoClipAssetCollectionsSelect);
+        collections = Array.isArray(parsed) ? parsed : [parsed];
     }
 
-    let targetIds = null;
-    if (formData.targetIds)
+    let relatedContents = null;
+    if (formData.autoClipAssetRelatedContentsSelect)
     {
-        targetIds = formData.targetIds.split(',')
-    }
-
-    const actionArguments = [];
-    if (typeof formData.argumentKey !== "undefined")
-    {
-        for (let argumentActionIdx = 0; argumentActionIdx < formData.argumentKey.length; ++argumentActionIdx) 
+        const parsed = JSON.parse(formData.autoClipAssetRelatedContentsSelect);
+        relatedContents = Array.isArray(parsed) ? parsed : [parsed];
+        if (formData.autoClipAssetRelatedContentsContentDefinitionsSelect)
         {
-            actionArguments[formData.argumentKey[argumentActionIdx]] = formData.argumentValue[argumentActionIdx];
+            relatedContents.forEach(item =>
+            {
+                item["type"] = formData.autoClipAssetRelatedContentsContentDefinitionsSelect;
+            });
         }
     }
 
-    await nomadSDK.batchAction(
-        formData.actionName,
-        batchAction,
-        formData.contentDefinitionId,
-        formData.schemaName,
-        targetIds,
-        actionArguments,
-        formData.resolverExcempt === "True"
+    let tags = null;
+    if (formData.autoClipAssetTagsSelect)
+    {
+        const parsed = JSON.parse(formData.autoClipAssetTagsSelect);
+        tags = Array.isArray(parsed) ? parsed : [parsed];
+    }
+
+    const clipOptions = {
+        title: formData.title,
+        outputFolderId: formData.outputFolderId,
+        tags: tags,
+        collections: collections,
+        relatedContent: relatedContents,
+        internalMasterManifestUrl: formData.internalMasterManifestUrl,
+        similarityThresholdOverride: formData.similarityThresholdOverride ? Number(formData.similarityThresholdOverride) : null,
+        fullScan: formData.fullScan ? formData.fullScan === "True" : null,
+        submitClipJob: formData.submitClipJob ? formData.submitClipJob === "True" : null
+    };
+
+    await nomadSDK.autoClipAsset(
+        formData.assetId,
+        formData.background ? formData.background === "True" : null,
+        clipOptions
     );
 });
 
@@ -432,15 +424,26 @@ buildMediaForm.addEventListener("submit", async (event) =>
         tags = Array.isArray(parsed) ? parsed : [parsed];
     }
 
+    const sourceAssetIds = formData.sourceAssetId ? [].concat(formData.sourceAssetId) : [];
+    const startTimeCodes = formData.startTimeCode ? [].concat(formData.startTimeCode) : [];
+    const endTimeCodes = formData.endTimeCode ? [].concat(formData.endTimeCode) : [];
+    const sources = sourceAssetIds.map((sourceAssetId, i) => ({
+        sourceAssetId: sourceAssetId,
+        startTimeCode: startTimeCodes[i],
+        endTimeCode: endTimeCodes[i]
+    }));
+
+    const audioTracks = formData.audioTracks ? formData.audioTracks.split(",").map(id => ({ id: id.trim() })) : null;
+
     await nomadSDK.buildMedia(
-        formData.sources,
+        sources,
         formData.title,
         tags,
         collections,
         relatedContents,
         formData.destinationFolderId,
-        formData.videoBitrate,
-        formData.audioTracks
+        formData.videoBitrate ? Number(formData.videoBitrate) : null,
+        audioTracks
     );
 });
 
@@ -477,6 +480,8 @@ clipAssetForm.addEventListener("submit", async (event) =>
         tags = Array.isArray(parsed) ? parsed : [parsed];
     }
 
+    const audioTracks = formData.audioTracks ? formData.audioTracks.split(",").map(id => ({ id: id.trim() })) : null;
+
     await nomadSDK.clipAsset(
         formData.assetId,
         formData.startTimeCode,
@@ -486,15 +491,10 @@ clipAssetForm.addEventListener("submit", async (event) =>
         tags,
         collections,
         relatedContents,
-        formData.videoBitrate,
-        formData.audioTracks
+        formData.videoBitrate ? Number(formData.videoBitrate) : null,
+        audioTracks,
+        formData.useHlsSegmentBasedClipping ? formData.useHlsSegmentBasedClipping === "True" : null
     );
-});
-
-copyAssetAddActionArgumentButton.addEventListener('click', function ()
-{
-    createAddButtonElements(["Argument Key", "Argument Value"],
-        ["argumentKey", "argumentValue"], copyAssetActionArgumentsDiv);
 });
 
 copyAssetForm.addEventListener("submit", async (event) =>
@@ -511,28 +511,14 @@ copyAssetForm.addEventListener("submit", async (event) =>
         };
     }
 
-    let targetIds = null;
-    if (formData.targetIds)
-    {
-        targetIds = formData.targetIds.split(",");
-    }
-
-    const actionArguments = {};
-    if (typeof formData.argumentKey !== "undefined")
-    {
-        for (let i = 0; i < formData.argumentKey.length; ++i)
-        {
-            actionArguments[formData.argumentKey[i]] = formData.argumentValue[i];
-        }
-    }
+    const assetIds = formData.assetIds.split(",");
 
     await nomadSDK.copyAsset(
-        formData.assetId,
+        assetIds,
+        formData.destinationFolderId,
         batchAction,
-        formData.contentDefintionId,
+        formData.contentDefinitionId,
         formData.schemaName,
-        targetIds,
-        actionArguments,
         formData.resolverExcempt === "True"
     );
 });
@@ -542,18 +528,13 @@ createAnnotationForm.addEventListener("submit", async (event) =>
     event.preventDefault();
     const formData = getElements(createAnnotationForm);
 
-    const properties = {
-        country: formData.updateAnnotationCountrySelect,
-        description: formData.description,
-        firstKeyword: formData.firstKeyword,
-        secondKeyword: formData.secondKeyword
-    };
-
     await nomadSDK.createAnnotation(
         formData.assetId,
         formData.startTimeCode,
         formData.endTimeCode,
-        properties,
+        formData.title,
+        formData.summary,
+        formData.description,
         formData.contentId,
         formData.imageUrl
     );
@@ -736,7 +717,7 @@ getUserUploadPartsForm.addEventListener("submit", async (event) =>
 {
     event.preventDefault();
     const formData = getElements(getUserUploadPartsForm);
-    await nomadSDK.getUserUploadParts(formData.assetId);
+    await nomadSDK.getUserUploadParts(formData.uploadId);
 });
 
 getUserUploadsForm.addEventListener("submit", async (event) => 
@@ -780,13 +761,8 @@ localRestoreAssetForm.addEventListener("submit", async (event) =>
 {
     event.preventDefault();
     const formData = getElements(localRestoreAssetForm);
-    await nomadSDK.localRestoreAsset(formData.assetId, formData.profile);
-});
-
-moveAssetAddActionArgumentButton.addEventListener('click', function()
-{
-    createAddButtonElements(["Argument Key", "Argument Value"], 
-        ["argumentKey", "argumentValue"], moveAssetActionArgumentsDiv);
+    const sourceAssetIds = formData.sourceAssetIds ? formData.sourceAssetIds.split(",") : null;
+    await nomadSDK.localRestoreAsset(formData.assetId, formData.profile, sourceAssetIds);
 });
 
 moveAssetForm.addEventListener("submit", async (event) => 
@@ -803,28 +779,13 @@ moveAssetForm.addEventListener("submit", async (event) =>
         };
     }
 
-    let targetIds = null;
-    if (formData.targetIds) 
-    {
-        targetIds = formData.targetIds.split(",");
-    }
-
-    const actionArguments = {};
-    if (typeof formData.argumentKey !== "undefined") 
-    {
-        for (let i = 0; i < formData.argumentKey.length; ++i) 
-        {
-            actionArguments[formData.argumentKey[i]] = formData.argumentValue[i];
-        }
-    }
-
     await nomadSDK.moveAsset(
         formData.assetId,
+        formData.destinationFolderId,
+        formData.name,
         batchAction,
-        formData.contentDefintionId,
+        formData.contentDefinitionId,
         formData.schemaName,
-        targetIds,
-        actionArguments,
         formData.resolverExcempt === "True"
     );
 });
@@ -833,14 +794,25 @@ recordsAssetTrackingBeaconForm.addEventListener("submit", async (event) =>
 {
     event.preventDefault();
     const formData = getElements(recordsAssetTrackingBeaconForm);
-    const liveChannel = JSON.parse(formData.recordsAssetTrackingBeaconLiveChannelSelect);
+    let liveChannel = null;
+    if (formData.recordsAssetTrackingBeaconLiveChannelSelect)
+    {
+        liveChannel = JSON.parse(formData.recordsAssetTrackingBeaconLiveChannelSelect);
+    }
     await nomadSDK.recordsAssetTrackingBeacon(
         formData.assetId,
         formData.trackingEvent,
-        liveChannel,
+        liveChannel ? liveChannel.id : null,
         formData.contentId,
-        formData.second
+        formData.second ? Number(formData.second) : null,
+        formData.profileId
     );
+});
+
+registerAssetAddCustomAttributeButton.addEventListener('click', function()
+{
+    createAddButtonElements(["Attribute Key", "Attribute Value"],
+        ["attributeKey", "attributeValue"], registerAssetCustomAttributesDiv);
 });
 
 registerAssetForm.addEventListener("submit", async (event) => 
@@ -848,31 +820,36 @@ registerAssetForm.addEventListener("submit", async (event) =>
     event.preventDefault();
     const formData = getElements(registerAssetForm);
 
-    let collections = null;
+    let collectionIds = null;
     if (formData.registerAssetCollectionsSelect) 
     {
         const parsed = JSON.parse(formData.registerAssetCollectionsSelect);
-        collections = Array.isArray(parsed) ? parsed : [parsed];
+        collectionIds = (Array.isArray(parsed) ? parsed : [parsed]).map(item => item.id);
     }
 
-    let relatedContents = null;
+    let relatedContentIds = null;
     if (formData.registerAssetRelatedContentsSelect) 
     {
         const parsed = JSON.parse(formData.registerAssetRelatedContentsSelect);
-        relatedContents = Array.isArray(parsed) ? parsed : [parsed];
-        if (formData.registerAssetRelatedContentsContentDefinitionsSelect) 
-        {
-            relatedContents.forEach(item => {
-                item["type"] = formData.registerAssetRelatedContentsContentDefinitionsSelect;
-            });
-        }
+        relatedContentIds = (Array.isArray(parsed) ? parsed : [parsed]).map(item => item.id);
     }
 
-    let tags = null;
+    let tagIds = null;
     if (formData.registerAssetTagsSelect) 
     {
         const parsed = JSON.parse(formData.registerAssetTagsSelect);
-        tags = Array.isArray(parsed) ? parsed : [parsed];
+        tagIds = (Array.isArray(parsed) ? parsed : [parsed]).map(item => item.id);
+    }
+
+    let customAttributes = null;
+    if (formData.attributeKey)
+    {
+        customAttributes = {};
+        const attributeKeys = Array.isArray(formData.attributeKey) ? formData.attributeKey : [formData.attributeKey];
+        const attributeValues = Array.isArray(formData.attributeValue) ? formData.attributeValue : [formData.attributeValue];
+        for (let i = 0; i < attributeKeys.length; ++i) {
+            customAttributes[attributeKeys[i]] = attributeValues[i];
+        }
     }
 
     await nomadSDK.registerAsset(
@@ -882,19 +859,20 @@ registerAssetForm.addEventListener("submit", async (event) =>
         formData.bucketName,
         formData.objectKey,
         formData.eTag,
-        tags,
-        collections,
-        relatedContents,
+        tagIds,
+        collectionIds,
+        relatedContentIds,
         formData.sequencer,
         formData.assetStatus,
         formData.storageClass,
         formData.assetType,
-        formData.contentLength,
+        formData.contentLength ? Number(formData.contentLength) : null,
         formData.storageEventName,
-        formData.createDate,
-        formData.storageSouceIpAddress,
+        formData.createdDate,
+        formData.storageSourceIpAddress,
         formData.startMediaProcessor === "True",
-        formData.deleteMissingAsset === "True"
+        formData.deleteMissingAsset === "True",
+        customAttributes
     );
 });
 
@@ -925,7 +903,7 @@ shareAssetForm.addEventListener("submit", async (event) =>
         formData.assetId,
         nomadUsers,
         externalUsers,
-        formData.shareDurationInHours
+        formData.shareDurationInHours ? Number(formData.shareDurationInHours) : null
     );
 });
 
@@ -941,9 +919,11 @@ startWorkflowForm.addEventListener("submit", async (event) =>
     const formData = getElements(startWorkflowForm);
 
     const actionArguments = {};
-    if (typeof formData.argumentKey !== "undefined") {
-        for (let i = 0; i < formData.argumentKey.length; ++i) {
-            actionArguments[formData.argumentKey[i]] = formData.argumentValue[i];
+    if (formData.argumentKey) {
+        const argumentKeys = Array.isArray(formData.argumentKey) ? formData.argumentKey : [formData.argumentKey];
+        const argumentValues = Array.isArray(formData.argumentValue) ? formData.argumentValue : [formData.argumentValue];
+        for (let i = 0; i < argumentKeys.length; ++i) {
+            actionArguments[argumentKeys[i]] = argumentValues[i];
         }
     }
 
@@ -974,7 +954,7 @@ transcribeAssetForm.addEventListener("submit", async (event) =>
 
     await nomadSDK.transcribeAsset(
         formData.assetId,
-        formData.transcriptId,
+        formData.transcriptionId,
         transcript
     );
 });
@@ -990,17 +970,14 @@ updateAnnotationForm.addEventListener("submit", async (event) =>
     event.preventDefault();
     const formData = getElements(updateAnnotationForm);
 
-    const country = JSON.parse(formData.updateAnnotationCountrySelect);
-
     await nomadSDK.updateAnnotation(
         formData.assetId,
         formData.annotationId,
         formData.startTimeCode,
         formData.endTimeCode,
-        formData.firstKeyword,
-        formData.secondKeyword,
+        formData.title,
+        formData.summary,
         formData.description,
-        country,
         formData.contentId,
         formData.imageUrl
     );
@@ -1027,7 +1004,9 @@ updateAssetForm.addEventListener("submit", async (event) =>
         formData.displayDate,
         formData.availableStartDate,
         formData.availableEndDate,
-        properties
+        properties,
+        formData.availableStartDateSpecified ? formData.availableStartDateSpecified === "True" : null,
+        formData.availableEndDateSpecified ? formData.availableEndDateSpecified === "True" : null
     );
 });
 
@@ -1077,13 +1056,26 @@ updateAssetSecurityForm.addEventListener("submit", async (event) =>
     const formData = getElements(updateAssetSecurityForm);
     console.log("formData", formData);
 
-    const securityGroup = JSON.parse(formData.updateAssetSecuritySecurityGroupsSelect);
-    const user = JSON.parse(formData.updateAssetSecuritySecurityUsersSelect);
+    let securityGroups = null;
+    if (formData.updateAssetSecuritySecurityGroupsSelect)
+    {
+        const parsed = JSON.parse(formData.updateAssetSecuritySecurityGroupsSelect);
+        securityGroups = Array.isArray(parsed) ? parsed : [parsed];
+    }
+
+    let securityUsers = null;
+    if (formData.updateAssetSecuritySecurityUsersSelect)
+    {
+        const parsed = JSON.parse(formData.updateAssetSecuritySecurityUsersSelect);
+        securityUsers = Array.isArray(parsed) ? parsed : [parsed];
+    }
+
     await nomadSDK.updateAssetSecurity(
         formData.assetId,
-        formData.inheritParentSecurity === "True",
-        securityGroup ? securityGroup.id : null,
-        user ? user.id : null
+        formData.inheritSecurity === "True",
+        securityGroups,
+        securityUsers,
+        formData.clearPublicExpirationDate ? formData.clearPublicExpirationDate === "True" : null
     );
 });
 
@@ -1122,7 +1114,14 @@ function getElements(form)
         else if (input.tagName === "INPUT")
         {
             const value = input.value !== "" ? input.value : null;
-            formData[input.id || input.name] = value;
+            if (!input.id && input.name in formData)
+            {
+                formData[input.name] = [].concat(formData[input.name], value);
+            }
+            else
+            {
+                formData[input.id || input.name] = value;
+            }
         }
     }
     return formData;
@@ -1164,28 +1163,6 @@ function createAddButtonElements(LABELS, INPUT_NAMES, DIV, TYPES) {
 
     DIV.appendChild(BR);
     DIV.appendChild(REMOVE_BUTTON);
-}
-
-async function populateRelatedContentSelect(contentDefinitionId, relatedContentsSelect)
-{
-    let relatedContentList;
-    console.log("config.apiType", config.apiType);
-    if (config.apiType !== "portal")
-    {
-        relatedContentList = await getGroups(contentDefinitionId);
-    }
-
-    relatedContentsSelect.innerHTML = "";
-
-    for(let relatedContentIdx = 0; relatedContentIdx < relatedContentList.length; ++relatedContentIdx)
-    {
-        let option = document.createElement("option");
-        option.value = relatedContentList[relatedContentIdx].id;
-        option.text = relatedContentList[relatedContentIdx].title;
-        relatedContentsSelect.appendChild(option);
-    }
-
-    $(relatedContentsSelect).select2();
 }
 
 async function getGroups(groupContentDefinitionId)

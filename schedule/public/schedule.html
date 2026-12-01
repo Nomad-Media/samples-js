@@ -59,10 +59,10 @@
 
         <label for="createIntelligentPlaylistSearchFilterTypeSelect">Search Filter Type:</label>
         <select id="createIntelligentPlaylistSearchFilterTypeSelect" required>
-            <option value="1">Random</option>
-            <option value="2">Random within a Date Range</option>
-            <option value="3">Newest</option>
-            <option value="4">Newest Not Played</option>
+            <option value="Random">Random</option>
+            <option value="RandomWithinDateRange">Random within a Date Range</option>
+            <option value="Newest">Newest</option>
+            <option value="NewestNotPlayed">Newest Not Played</option>
         </select>
 
         <div id="createIntelligentPlaylistSearchFilterTypeDiv">
@@ -98,6 +98,19 @@
         <label for="createIntelligentScheduleTimeZoneSelect">Time Zone:</label>
         <select id="createIntelligentScheduleTimeZoneSelect" required></select>
 
+        <label for="routeName">Route Name:</label>
+        <input type="text" id="routeName">
+
+        <label for="createIntelligentScheduleLoopPlaylistSelect">Loop Playlist:</label>
+        <select id="createIntelligentScheduleLoopPlaylistSelect">
+            <option value="" selected></option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <label for="properties">Properties (JSON):</label>
+        <input type="text" id="properties">
+
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -120,6 +133,17 @@
             <label for="defaultVideoAssetId">Default Video Asset Id:</label>
             <input type="text" id="defaultVideoAssetId">
         </div>
+
+        <label for="routeName">Route Name:</label>
+        <input type="text" id="routeName">
+
+        <label for="createPlaylistTimeZoneSelect">Time Zone:</label>
+        <select id="createPlaylistTimeZoneSelect">
+            <option value=""></option>
+        </select>
+
+        <label for="properties">Properties (JSON):</label>
+        <input type="text" id="properties">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -228,10 +252,10 @@
 
         <label for="createScheduleItemSearchFilterTypeSelect">Search Filter Type:</label>
         <select id="createScheduleItemSearchFilterTypeSelect" required>
-            <option value="1">Random</option>
-            <option value="2">Random within a Date Range</option>
-            <option value="3">Newest</option>
-            <option value="4">Newest Not Played</option>
+            <option value="Random">Random</option>
+            <option value="RandomWithinDateRange">Random within a Date Range</option>
+            <option value="Newest">Newest</option>
+            <option value="NewestNotPlayed">Newest Not Played</option>
         </select>
 
         <div id="createScheduleItemSearchFilterSearchFilterTypeDiv" hidden>
@@ -398,6 +422,12 @@
         <label for="numberOfLockedDays">Number of Locked Days:</label>
         <input type="number" id="numberOfLockedDays" required>
 
+        <label for="background">Background:</label>
+        <select id="background">
+            <option value="True">True</option>
+            <option value="False" selected>False</option>
+        </select>
+
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -413,6 +443,12 @@
             <option value="False" selected>False</option>
         </select>
 
+        <label for="background">Background:</label>
+        <select id="background">
+            <option value="True">True</option>
+            <option value="False" selected>False</option>
+        </select>
+
         <br><br>
         <button type="submit">Submit</button>
     </form>
@@ -424,6 +460,12 @@
 
         <label for="froceStop">Force Stop:</label>
         <select id="forceStop">
+            <option value="True">True</option>
+            <option value="False" selected>False</option>
+        </select>
+
+        <label for="background">Background:</label>
+        <select id="background">
             <option value="True">True</option>
             <option value="False" selected>False</option>
         </select>
@@ -457,10 +499,10 @@
 
         <label for="updateIntelligentPlaylistSearchFilterTypeSelect">Search Filter Type:</label>
         <select id="updateIntelligentPlaylistSearchFilterTypeSelect" required>
-            <option value="1">Random</option>
-            <option value="2">Random within a Date Range</option>
-            <option value="3">Newest</option>
-            <option value="4">Newest Not Played</option>
+            <option value="Random">Random</option>
+            <option value="RandomWithinDateRange">Random within a Date Range</option>
+            <option value="Newest">Newest</option>
+            <option value="NewestNotPlayed">Newest Not Played</option>
         </select>
 
         <div id="updateIntelligentPlaylistSearchFilterTypeDiv">
@@ -523,6 +565,17 @@
             <label for="defaultVideoAssetId">Default Video Asset Id:</label>
             <input type="text" id="defaultVideoAssetId">
         </div>
+
+        <label for="routeName">Route Name:</label>
+        <input type="text" id="routeName">
+
+        <label for="updatePlaylistTimeZoneSelect">Time Zone:</label>
+        <select id="updatePlaylistTimeZoneSelect">
+            <option value=""></option>
+        </select>
+
+        <label for="properties">Properties (JSON):</label>
+        <input type="text" id="properties">
 
         <br><br>
         <button type="submit">Submit</button>
@@ -620,6 +673,9 @@
         <label for="endTimeCode">End Time Code (hh:mm:ss;fr):</label>
         <input type="text" id="endTimeCode">
 
+        <label for="previousItem">Previous Item:</label>
+        <input type="text" id="previousItem">
+
         <label for="updateScheduleItemSearchFilterRelatedContentsContentDefinitionsSelect">Related Contents Content Definitions:</label>
         <select id="updateScheduleItemSearchFilterRelatedContentsContentDefinitionsSelect"></select>
 
@@ -631,10 +687,10 @@
 
         <label for="updateScheduleItemSearchFilterTypeSelect">Search Filter Type:</label>
         <select id="updateScheduleItemSearchFilterTypeSelect" required>
-            <option value="1">Random</option>
-            <option value="2">Random within a Date Range</option>
-            <option value="3">Newest</option>
-            <option value="4">Newest Not Played</option>
+            <option value="Random">Random</option>
+            <option value="RandomWithinDateRange">Random within a Date Range</option>
+            <option value="Newest">Newest</option>
+            <option value="NewestNotPlayed">Newest Not Played</option>
         </select>
 
         <div id="updateScheduleItemSearchFilterSearchFilterTypeDiv">
